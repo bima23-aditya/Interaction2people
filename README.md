@@ -4,6 +4,10 @@ Real-time recognition of **two-person interactions** from video or a webcam.
 Each person's body pose is detected with **YOLO-Pose**, the keypoints are assembled into
 motion sequences, and the sequences are classified with an **LSTM**.
 
+The project also includes a **Base Station**: a local web dashboard that monitors several
+cameras at once, shows the detected interaction for each camera in real time, and can record
+the detections to Excel and save video clips of dangerous events.
+
 Recognized interaction classes:
 
 | Code | Class | Description |
@@ -126,6 +130,19 @@ both people, plus a flag for whether each person is present.
 **3.5-second sliding window**, preprocessed exactly as in training, and classified by the
 LSTM every 3 frames. The most likely class is shown if its probability is **≥ 80%**;
 otherwise the screen shows "Tidak yakin" (not sure).
+
+### 6. Base Station (multi-camera web dashboard)
+`basestation/` runs the same YOLO-Pose + LSTM pipeline for **several cameras at once** and
+shows the results in a browser. It calls the preprocessing and classification functions of
+`realtime_lstm.py` and `train_lstm.py` directly, so its predictions are identical to the
+real-time script. Each camera runs in its own thread with its own YOLO-Pose model and ByteTrack
+tracker; the LSTM model is shared.
+
+```
+Cameras (USB / IP / video file) ──► YOLO-Pose + LSTM per camera ──► Web dashboard (Flask)
+                                                                  ├─► Excel log (per second + class changes)
+                                                                  └─► Video clips of dangerous events
+```
 
 ---
 
@@ -260,6 +277,79 @@ Output in the `--out-dir` folder:
 python ./train_lstm.py --out-dir results_lstm_v3 --predict "keypoints/data_uji/kick/Kicking New_01_keypoints.csv"
 ```
 
+### 5. Base Station (web dashboard)
+
+Install the extra packages (Flask, openpyxl, imageio-ffmpeg) once, then start the server from
+the repository root:
+
+```bash
+pip install -r basestation/requirements_basestation.txt
+python basestation/app.py
+```
+
+Or use the launcher, which activates the venv (inside the repo or in its parent folder),
+installs the extra packages if missing, and starts the server:
+- **Windows:** double-click `BaseStation_Interaction2people/JALANKAN_BASESTATION.bat`
+- **Linux / macOS:** `bash BaseStation_Interaction2people/jalankan_basestation.sh`
+
+The browser opens automatically at **http://localhost:5000**. To stop safely, press
+`Ctrl + C` in the terminal: all Excel files and videos are saved before the program exits.
+
+| Option | Default | Description |
+|---|---|---|
+| `--port` | `5000` | web server port |
+| `--host` | `127.0.0.1` | use `0.0.0.0` to open the dashboard from another laptop/phone on the same network (`http://<computer-IP>:5000`) |
+| `--data` | `data` | folder for recordings |
+| `--config` | `basestation/config.json` | camera list and settings |
+| `--no-browser` | – | do not open the browser automatically |
+
+How to use:
+1. **Tambah Kamera** (add camera) → **Cari Kamera Otomatis** (find cameras automatically),
+   then click a camera. A source can also be
+   typed manually: `0`, `1`, `2`, … for USB cameras, an `rtsp://…` URL for IP cameras/CCTV, or a
+   video file path for testing.
+2. Each camera shows the skeletons, the detected interaction and the probability of all 7
+   classes.
+3. Each camera has two switches:
+   - **Simpan Excel** (save Excel): writes a `RAW` file (one row per second with the
+     probability of every class) and a `PERUBAHAN` file (one row each time the top class
+     changes, with its duration, plus a duration summary).
+   - **Video Bahaya** (danger video): saves a clip when a dangerous class reaches the threshold
+     (default 80%), including 5 s before and 5 s after the event. Videos are converted to H.264
+     so they play in the browser.
+
+   With both switches off, the camera only does live detection and saves nothing.
+4. **Rekam Semua / Stop Rekam Semua** turn recording on/off for all cameras.
+5. The **Data Rekaman** tab lists recordings to download or play.
+6. The **Pengaturan** (settings) tab sets the YOLO-Pose model, confidence threshold, which
+   classes count as dangerous (default: all except `random`), clip lengths, alert sound and
+   autostart.
+
+The camera list and settings are stored in `basestation/config.json`, so cameras do not have to
+be added again after a restart. The default LSTM model is `results_lstm_v3/lstm_interaction.pt`.
+
+Recordings are saved per camera and per session:
+
+```
+data/
+└── kamera_0/
+    └── sesi_20261220_222500/
+        ├── RAW_kamera_0_20261220_222500.xlsx
+        ├── PERUBAHAN_kamera_0_20261220_222500.xlsx
+        ├── video_bahaya/20261220_222531_punching.mp4
+        ├── info_sesi.json          (model, threshold and settings used)
+        └── _cadangan_csv/          (CSV backup written every second)
+```
+
+The `data/` folder is in `.gitignore`, so recordings are never pushed to GitHub.
+
+Performance guide: without a GPU, 1–2 cameras with `yolo26n` at imgsz 320–416; with an NVIDIA
+GPU, 4+ cameras, optionally `yolo26s`/`yolo26m` with FP16. If FPS drops below about 8, lower
+imgsz or the number of cameras.
+
+More details (in Indonesian) are in
+[`basestation/README_BASESTATION.md`](basestation/README_BASESTATION.md).
+
 ---
 
 ## Repository Structure
@@ -272,6 +362,12 @@ python ./train_lstm.py --out-dir results_lstm_v3 --predict "keypoints/data_uji/k
 | `yolo_pose_detection.py` | YOLO pose detection on a single video (occlusion-handling experiments) |
 | `pose_detection.py` | pose detection with MediaPipe (for comparison) |
 | `compare_pose.py` | compares MediaPipe and YOLO-Pose results |
+| `basestation/app.py` | Base Station web server (Flask): API, MJPEG video stream, downloads |
+| `basestation/engine.py` | one thread per camera: YOLO-Pose → LSTM, danger trigger |
+| `basestation/recorder.py` | Excel (RAW/PERUBAHAN) writer and event video recorder |
+| `basestation/static/` | dashboard UI (plain HTML/CSS/JS, works offline) |
+| `basestation/config.json` | saved camera list and Base Station settings |
+| `BaseStation_Interaction2people/` | launcher scripts (`.bat` for Windows, `.sh` for Linux/macOS) |
 | `results_lstm_v3/` | latest model (7 classes) with test and cross-validation reports |
 | `hasil_lstm/`, `hasil_lstm_v2/` | older 6-class models (without `random`) |
 | `data_interaction/` | our own dataset (UT-Interaction must be added from Kaggle) |

@@ -1,7 +1,13 @@
 @echo off
 title BASE STATION - Hutan Kampus UNESA
-cd /d "%~dp0"
-if exist venv\Scripts\activate.bat call venv\Scripts\activate.bat
+rem Skrip ini ada di subfolder BaseStation_Interaction2people\, jadi pindah ke folder repo (satu tingkat di atas)
+cd /d "%~dp0.."
+rem Aktifkan venv: di dalam folder repo, atau di folder induknya
+if exist venv\Scripts\activate.bat (
+  call venv\Scripts\activate.bat
+) else if exist ..\venv\Scripts\activate.bat (
+  call ..\venv\Scripts\activate.bat
+)
 python -c "import flask, openpyxl, imageio_ffmpeg" 2>nul || (
   echo Memasang paket tambahan Base Station...
   python -m pip install -r basestation\requirements_basestation.txt

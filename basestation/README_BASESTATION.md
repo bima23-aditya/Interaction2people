@@ -21,7 +21,11 @@ pip install -r basestation/requirements_basestation.txt
 
 ## 2. Menjalankan
 
-**Windows:** klik dua kali `JALANKAN_BASESTATION.bat` di folder repo.
+**Windows:** klik dua kali `BaseStation_Interaction2people/JALANKAN_BASESTATION.bat`.
+
+**Linux / macOS:** `bash BaseStation_Interaction2people/jalankan_basestation.sh`.
+Skrip ini otomatis pindah ke folder repo, mengaktifkan venv (di folder repo atau folder
+induknya), dan memasang paket tambahan jika belum ada.
 
 **Atau lewat terminal** (dari folder repo):
 
