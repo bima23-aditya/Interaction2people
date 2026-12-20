@@ -1,0 +1,44 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE and editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database (optional)
+*.sqlite
+*.db
+
+# Dataset and raw data
+data.zip
+dataset_interaction/
+*.mp4
+*.avi
+keypoints/
+# Temporary and backup files
+*.bak
+*.tmp
+
+
+yolo26m-pose.pt
+yolo26n-pose.pt
+yolo26s-pose.pt
+keypoints.csv
+keypoints_yolo.csv
+keypoints_yolo_hugging1.csv
+pose_landmarker_full.task
+pose_landmarker_heavy.task
+
+
