@@ -1,0 +1,59 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE and editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database (optional)
+*.sqlite
+*.db
+
+# Dataset and raw data
+# Hanya dataset milik kami (data_interaction/**/*.mp4) yang di-push.
+# UT-Interaction (nama <id>_<sekuens>_<kelas>, .avi/.mp4) TIDAK di-push: unduh dari Kaggle.
+data.zip
+dataset_interaction/
+*.avi
+*.mp4
+!data_interaction/**/*.mp4
+data_interaction/**/[0-9]*_[0-9]*_[0-9]*.*
+
+# Hasil ekstraksi keypoint (bisa dibuat ulang dengan extract_keypoints.py).
+# Video visualisasi di keypoints_vis/ ikut diabaikan oleh *.mp4; laporan_kualitas.csv tetap di-push.
+keypoints/
+
+# Cache pra-proses training (dibuat ulang otomatis oleh train_lstm.py)
+preprocessed*.pkl
+
+# Temporary and backup files
+*.bak
+*.tmp
+
+# Model pose (diunduh otomatis oleh Ultralytics / MediaPipe)
+yolo26m-pose.pt
+yolo26n-pose.pt
+yolo26s-pose.pt
+pose_landmarker_full.task
+pose_landmarker_heavy.task
+
+# Output eksperimen lama
+keypoints.csv
+keypoints_yolo.csv
+keypoints_yolo_hugging1.csv
+
+# Base Station: data rekaman & konfigurasi lokal
+data/
+basestation/config.json

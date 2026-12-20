@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Station · Hutan Kampus UNESA</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231f5130'/><path d='M16 6l7 11h-4l5 8H8l5-8H9z' fill='%2366e08f'/></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" class="brand-logo"><circle cx="16" cy="16" r="15" fill="#1f5130"/><path d="M16 6l7 11h-4l5 8H8l5-8H9z" fill="#66e08f"/></svg>
+    <div>
+      <div class="brand-title">BASE STATION</div>
+      <div class="brand-sub">Monitoring Interaksi · Hutan Kampus UNESA Lidah Wetan</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="chip" title="Perangkat untuk menjalankan model AI"><span class="chip-k">Perangkat</span><span id="chip-device">…</span></div>
+    <div class="chip"><span class="chip-k">Kamera aktif</span><span id="chip-live">0 / 0</span></div>
+    <div class="chip" id="chip-rec-wrap"><span class="chip-k">Merekam</span><span id="chip-rec">0</span></div>
+    <div class="chip chip-clock"><span id="clock">--:--:--</span><span class="chip-k" id="date">-</span></div>
+    <div class="conn" id="conn" title="Koneksi ke server"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="monitor"><i data-i="grid"></i>Monitor</button>
+  <button class="tab" data-tab="data"><i data-i="folder"></i>Data Rekaman</button>
+  <button class="tab" data-tab="settings"><i data-i="sliders"></i>Pengaturan</button>
+  <button class="tab" data-tab="help"><i data-i="book"></i>Panduan</button>
+</nav>
+
+<!-- ============================================================ MONITOR -->
+<section class="page active" id="page-monitor">
+  <div class="toolbar">
+    <button class="btn primary" id="btn-add"><i data-i="plus"></i>Tambah Kamera</button>
+    <div class="sep"></div>
+    <button class="btn" id="btn-start-all"><i data-i="play"></i>Mulai Semua</button>
+    <button class="btn" id="btn-stop-all"><i data-i="square"></i>Hentikan Semua</button>
+    <div class="sep"></div>
+    <button class="btn rec" id="btn-rec-all"><i data-i="record"></i>Rekam Semua</button>
+    <button class="btn" id="btn-norec-all"><i data-i="recoff"></i>Stop Rekam Semua</button>
+    <div class="spacer"></div>
+    <label class="grid-select">Tata letak
+      <select id="grid-cols">
+        <option value="auto">Otomatis</option><option value="1">1 kolom</option>
+        <option value="2">2 kolom</option><option value="3">3 kolom</option><option value="4">4 kolom</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="monitor">
+    <div class="cam-grid" id="cam-grid"></div>
+
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 120 90" class="empty-art"><rect x="10" y="20" width="70" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M80 38l28-14v42L80 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="45" cy="45" r="12" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <h2>Belum ada kamera</h2>
+      <p>Mulai dengan 3 langkah mudah:</p>
+      <ol class="steps">
+        <li><b>Tambah kamera</b> — klik tombol di bawah, lalu pilih kamera yang ditemukan atau ketik index-nya (0, 1, 2 …).</li>
+        <li><b>Mulai deteksi</b> — gambar kamera dan hasil deteksi muncul langsung.</li>
+        <li><b>Nyalakan rekam</b> (opsional) — data Excel &amp; video kejadian tersimpan di folder <code>data</code>.</li>
+      </ol>
+      <button class="btn primary big" onclick="openAdd()"><i data-i="plus"></i>Tambah Kamera Pertama</button>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="panel-h"><span><i data-i="alert"></i>Log Kejadian</span>
+          <button class="link" id="btn-clear-log">Bersihkan</button></div>
+        <div class="events" id="events"><div class="muted pad">Belum ada kejadian.</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span><i data-i="info"></i>Keterangan</span></div>
+        <div class="legend" id="legend"></div>
+        <div class="legend-note">
+          <div><span class="sw" style="background:#ffc800"></span>Orang A &nbsp; <span class="sw" style="background:#c800ff"></span>Orang B &nbsp; <span class="sw" style="background:#888"></span>diabaikan</div>
+          <div>Bingkai <b class="red">merah</b> = kegiatan berbahaya ≥ ambang.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ DATA -->
+<section class="page" id="page-data">
+  <div class="toolbar">
+    <button class="btn" id="btn-refresh-data"><i data-i="refresh"></i>Muat Ulang</button>
+    <button class="btn" id="btn-open-root"><i data-i="folder"></i>Buka Folder data di Komputer</button>
+    <div class="spacer"></div>
+    <span class="muted" id="disk-info"></span>
+  </div>
+  <div class="data-wrap">
+    <div class="data-explain">
+      <div class="explain-card"><i data-i="sheet"></i><div><b>RAW_….xlsx</b><br>Confidence ke-7 kegiatan <u>setiap detik</u>.</div></div>
+      <div class="explain-card"><i data-i="sheet"></i><div><b>PERUBAHAN_….xlsx</b><br>Hanya saat kegiatan tertinggi <u>berubah</u>, lengkap dengan waktu mulai–selesai &amp; durasi.</div></div>
+      <div class="explain-card"><i data-i="video"></i><div><b>video_bahaya/</b><br>Klip video saat salah satu dari 6 kegiatan berbahaya terdeteksi.</div></div>
+    </div>
+    <div id="data-tree" class="data-tree"></div>
+  </div>
+</section>
+
+<!-- ============================================================ PENGATURAN -->
+<section class="page" id="page-settings">
+  <form class="settings" id="settings-form" onsubmit="return false">
+    <div class="set-group">
+      <h3>Model AI</h3>
+      <label>Model YOLO-Pose
+        <select name="pose_model">
+          <option value="yolo26n-pose.pt">yolo26n-pose (paling cepat — cocok tanpa GPU)</option>
+          <option value="yolo26s-pose.pt">yolo26s-pose (seimbang)</option>
+          <option value="yolo26m-pose.pt">yolo26m-pose (paling akurat — butuh GPU)</option>
+        </select>
+        <small>Makin banyak kamera, makin disarankan model “n”.</small>
+      </label>
+      <label>Resolusi inferensi (imgsz)
+        <select name="imgsz"><option>320</option><option>416</option><option>480</option><option>640</option></select>
+      </label>
+      <label>Model LSTM <input name="lstm_model" type="text"><small>Berlaku setelah server dijalankan ulang.</small></label>
+      <label class="check"><input type="checkbox" name="half"> FP16 di GPU NVIDIA (lebih cepat)</label>
+    </div>
+    <div class="set-group">
+      <h3>Deteksi</h3>
+      <label>Ambang confidence <span class="val" data-for="threshold"></span>
+        <input type="range" name="threshold" min="0.4" max="0.99" step="0.01">
+        <small>Di atas ambang = “Terdeteksi” dan memicu rekam video bahaya.</small>
+      </label>
+      <label>Confidence minimum orang (YOLO) <span class="val" data-for="conf"></span>
+        <input type="range" name="conf" min="0.1" max="0.9" step="0.05">
+      </label>
+      <label>Panjang jendela aksi (detik) <input type="number" name="window" min="1" max="10" step="0.5"></label>
+      <label>Klasifikasi setiap N frame <input type="number" name="stride" min="1" max="15" step="1"></label>
+      <div class="danger-pick">
+        <div class="lbl">Kegiatan yang dianggap <b class="red">berbahaya</b> (memicu rekam video)</div>
+        <div id="danger-checks" class="checks"></div>
+      </div>
+    </div>
+    <div class="set-group">
+      <h3>Perekaman</h3>
+      <label>Detik sebelum kejadian ikut direkam <input type="number" name="video_pre" min="0" max="30" step="1"></label>
+      <label>Detik setelah kejadian terakhir <input type="number" name="video_post" min="1" max="60" step="1"></label>
+      <label>Panjang maksimal 1 klip video (detik) <input type="number" name="video_max" min="10" max="600" step="10"></label>
+      <label>Excel disimpan otomatis setiap (detik) <input type="number" name="excel_save_every" min="5" max="600" step="5"></label>
+    </div>
+    <div class="set-group">
+      <h3>Kamera &amp; Tampilan</h3>
+      <label>Resolusi kamera USB
+        <select name="cam_res"><option value="640x480">640 × 480</option><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option></select>
+      </label>
+      <label>FPS tampilan di browser <input type="number" name="stream_fps" min="2" max="30" step="1"></label>
+      <label class="check"><input type="checkbox" name="sound_alert"> Bunyi peringatan saat kegiatan berbahaya</label>
+      <label class="check"><input type="checkbox" name="autostart"> Mulai semua kamera otomatis saat server dinyalakan</label>
+    </div>
+    <div class="set-actions">
+      <span class="muted" id="settings-note">Perubahan model, resolusi &amp; ambang berlaku saat kamera dimulai ulang (ambang &amp; daftar bahaya langsung berlaku).</span>
+      <button class="btn primary" id="btn-save-settings"><i data-i="check"></i>Simpan Pengaturan</button>
+    </div>
+  </form>
+</section>
+
+<!-- ============================================================ PANDUAN -->
+<section class="page" id="page-help">
+  <div class="help">
+    <h2>Panduan Singkat</h2>
+    <div class="help-grid">
+      <div class="help-card"><div class="num">1</div><h4>Tambah kamera</h4>
+        <p>Klik <b>Tambah Kamera</b> → <b>Cari Kamera Otomatis</b>. Kamera yang ditemukan muncul dengan gambar kecil — klik salah satunya. Bisa juga mengetik index secara manual (0 = kamera bawaan laptop, 1, 2, … = kamera USB tambahan), alamat kamera IP/CCTV (<code>rtsp://…</code>), atau path file video untuk uji coba.</p></div>
+      <div class="help-card"><div class="num">2</div><h4>Pantau deteksi</h4>
+        <p>Setiap kamera menampilkan kerangka tubuh (YOLO-Pose), kegiatan yang terdeteksi, dan persentase ke-7 kegiatan. Butuh ±2,5 detik di awal untuk mengumpulkan gerakan.</p></div>
+      <div class="help-card"><div class="num">3</div><h4>Rekam atau tidak</h4>
+        <p>Saklar <b>Simpan Excel</b> dan <b>Video Bahaya</b> di tiap kamera. Kalau keduanya mati, sistem hanya melakukan deteksi realtime tanpa menyimpan apa pun.</p></div>
+      <div class="help-card"><div class="num">4</div><h4>Ambil data</h4>
+        <p>Buka tab <b>Data Rekaman</b>. Data tersusun per kamera → per sesi. Excel tersimpan otomatis berkala; jangan khawatir jika komputer mati mendadak — ada cadangan CSV di folder <code>_cadangan_csv</code>.</p></div>
+    </div>
+    <h3>Struktur folder data</h3>
+<pre>data/
+├── kamera_0/
+│   └── sesi_20261220_222500/
+│       ├── RAW_kamera_0_20261220_222500.xlsx        ← persentase 7 kegiatan tiap detik
+│       ├── PERUBAHAN_kamera_0_20261220_222500.xlsx  ← saat kegiatan tertinggi berubah + durasi
+│       ├── video_bahaya/20261220_222531_punching.mp4
+│       ├── info_sesi.json
+│       └── _cadangan_csv/
+└── kamera_1/ …</pre>
+    <h3>Tips</h3>
+    <ul class="tips">
+      <li>Jika kamera tidak mau terbuka, pastikan tidak sedang dipakai aplikasi lain (Zoom, Camera, OBS).</li>
+      <li>Banyak kamera tanpa GPU? Gunakan model <b>yolo26n</b> dan imgsz <b>320–416</b>.</li>
+      <li>Saat Excel sedang dibuka di Microsoft Excel, sistem menyimpan ke file <code>…_terbaru.xlsx</code> agar data tidak hilang.</li>
+      <li>Untuk mematikan server dengan aman, tekan <b>Ctrl + C</b> di jendela hitam (terminal) — semua data disimpan dulu.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ MODAL: TAMBAH KAMERA -->
+<div class="modal" id="modal-add">
+  <div class="modal-box wide">
+    <div class="modal-h"><h3>Tambah Kamera</h3><button class="icon-btn" data-close><i data-i="x"></i></button></div>
+    <div class="modal-b">
+      <div class="add-step"><span class="badge">1</span><b>Pilih kamera</b></div>
+      <div class="scan-row">
+        <button class="btn" id="btn-scan"><i data-i="search"></i>Cari Kamera Otomatis</button>
+        <span class="muted" id="scan-msg">Memeriksa index 0–7, butuh beberapa detik.</span>
+      </div>
+      <div class="scan-results" id="scan-results"></div>
+      <div class="or"><span>atau isi manual</span></div>
+      <div class="form-row">
+        <label class="grow">Index kamera / alamat RTSP / path video
+          <input id="add-source" type="text" placeholder="contoh: 0   atau   rtsp://192.168.1.10:554/stream" autocomplete="off">
+        </label>
+        <div class="quick-idx" id="quick-idx"></div>
+      </div>
+      <div class="add-step"><span class="badge">2</span><b>Beri nama</b> <span class="muted">(opsional)</span></div>
+      <input id="add-name" type="text" placeholder="contoh: Pos Utara – Jalur Jogging">
+      <div class="add-step"><span class="badge">3</span><b>Opsi</b></div>
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="add-start" checked> Langsung mulai deteksi</label>
+        <label class="check"><input type="checkbox" id="add-excel"> Simpan data Excel</label>
+        <label class="check"><input type="checkbox" id="add-video"> Simpan video kegiatan berbahaya</label>
+        <label class="check"><input type="checkbox" id="add-mirror"> Cerminkan gambar</label>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn" data-close>Batal</button>
+      <button class="btn primary" id="btn-add-confirm"><i data-i="plus"></i>Tambahkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ MODAL: PENGATURAN KAMERA -->
+<div class="modal" id="modal-cam">
+  <div class="modal-box">
+    <div class="modal-h"><h3>Pengaturan Kamera</h3><button class="icon-btn" data-close><i data-i="x"></i></button></div>
+    <div class="modal-b">
+      <label>Nama kamera <input id="cam-name" type="text"></label>
+      <div class="muted small" id="cam-src"></div>
+      <label class="check"><input type="checkbox" id="cam-mirror"> Cerminkan gambar</label>
+      <label class="check" id="cam-loop-wrap"><input type="checkbox" id="cam-loop"> Ulangi file video jika selesai</label>
+    </div>
+    <div class="modal-f">
+      <button class="btn danger-ghost" id="btn-cam-remove"><i data-i="trash"></i>Hapus Kamera</button>
+      <div class="spacer"></div>
+      <button class="btn" data-close>Batal</button>
+      <button class="btn primary" id="btn-cam-save"><i data-i="check"></i>Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ MODAL: VIDEO -->
+<div class="modal" id="modal-video">
+  <div class="modal-box wide">
+    <div class="modal-h"><h3 id="video-title">Video</h3><button class="icon-btn" data-close><i data-i="x"></i></button></div>
+    <div class="modal-b"><video id="video-player" controls></video>
+      <div class="muted small">Jika video tidak bisa diputar di browser, klik Unduh lalu buka dengan VLC / Media Player.</div></div>
+    <div class="modal-f"><a class="btn" id="video-dl"><i data-i="download"></i>Unduh</a><button class="btn primary" data-close>Tutup</button></div>
+  </div>
+</div>
+
+<!-- ============================================================ MODAL: KONFIRMASI -->
+<div class="modal" id="modal-confirm">
+  <div class="modal-box small-box">
+    <div class="modal-h"><h3 id="confirm-title">Yakin?</h3></div>
+    <div class="modal-b"><p id="confirm-msg"></p></div>
+    <div class="modal-f"><button class="btn" data-close>Batal</button><button class="btn danger" id="confirm-ok">Ya, lanjutkan</button></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

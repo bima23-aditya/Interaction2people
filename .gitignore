@@ -53,3 +53,8 @@ pose_landmarker_heavy.task
 keypoints.csv
 keypoints_yolo.csv
 keypoints_yolo_hugging1.csv
+
+
+#website 
+#data rekaman
+data/

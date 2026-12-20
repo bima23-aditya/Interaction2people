@@ -1,0 +1,42 @@
+{
+  "settings": {
+    "lstm_model": "results_lstm_v3/lstm_interaction.pt",
+    "pose_model": "yolo26n-pose.pt",
+    "imgsz": 480,
+    "device": "auto",
+    "half": false,
+    "conf": 0.3,
+    "window": 3.5,
+    "min_window": 2.5,
+    "stride": 3,
+    "threshold": 0.8,
+    "danger_classes": [
+      "hand shake",
+      "hugging",
+      "kick",
+      "pointting",
+      "punching",
+      "push"
+    ],
+    "video_pre": 5.0,
+    "video_post": 5.0,
+    "video_max": 120.0,
+    "excel_save_every": 30.0,
+    "cam_width": 640,
+    "cam_height": 480,
+    "display_width": 800,
+    "stream_fps": 15,
+    "autostart": false,
+    "sound_alert": true
+  },
+  "cameras": [
+    {
+      "source": "0",
+      "name": "coba1",
+      "mirror": true,
+      "loop_video": true,
+      "record_excel": false,
+      "record_video": false
+    }
+  ]
+}

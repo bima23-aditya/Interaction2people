@@ -1,0 +1,4 @@
+# Tambahan untuk Base Station (di luar requirements.txt utama repo)
+flask>=3.0
+openpyxl>=3.1
+imageio-ffmpeg>=0.5     # ffmpeg bawaan: ubah klip video ke H.264 agar bisa diputar di browser
