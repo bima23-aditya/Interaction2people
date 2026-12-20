@@ -20,6 +20,10 @@ Alur:
   3. Augmentasi saat training: potong waktu acak, cermin horizontal, skala/geser/rotasi, noise.
   4. Evaluasi: GroupKFold berdasarkan nomor sekuens (orang/lokasi yang sama tidak pernah ada
      di train dan test sekaligus) -> akurasi realistis untuk data baru.
+
+Nama file: pola dataset '<id>_<sekuens>_<kelas>' ATAU nama bebas (mis. 'Kicking 3.mp4').
+Untuk nama bebas, label diambil dari nama folder dan grup CV = nama tanpa nomor di ujung.
+Video yang bukan 30 FPS (kolom 'fps' di CSV dari extract_keypoints.py) di-resample ke 30 FPS.
 """
 import argparse
 import glob
@@ -43,13 +47,59 @@ N_KP = 17
 
 
 # =========================================================================== pra-proses
+TARGET_FPS = 30.0  # laju frame dataset UT-Interaction; video lain di-resample ke laju ini
+
+
 def parse_name(path):
-    """'.../58_10_1_keypoints.csv' -> (video '58_10_1', sekuens 10, kelas 1)."""
+    """Return (nama video, grup cross-validation, label).
+
+    - Pola dataset '<id>_<sekuens>_<kelas>' (mis. '58_10_1'): grup = nomor sekuens, label = kode di nama
+      (diperingatkan jika tidak sama dengan folder).
+    - Nama bebas (mis. 'Kicking 3', 'Hugging AI_2'): label = nama folder, grup = nama tanpa nomor di
+      ujung ('Kicking', 'Hugging AI'). Video sejenis (aktor/sumber sama) jadi tidak pernah ada di train
+      dan test sekaligus saat cross-validation."""
     name = os.path.basename(path).replace("_keypoints.csv", "")
+    folder = os.path.basename(os.path.dirname(path))
     m = re.match(r"^(\d+)_(\d+)_(\d+)$", name)
-    if not m:
-        raise ValueError(f"Nama file tidak sesuai pola <id>_<sekuens>_<kelas>: {path}")
-    return name, int(m.group(2)), int(m.group(3))
+    if m:
+        label = int(m.group(3))
+        if label >= len(CLASSES):
+            raise ValueError(f"Kode kelas {label} di nama file tidak dikenal: {path}")
+        if CLASSES[label] != folder:
+            print(f"PERINGATAN: {name} ada di folder '{folder}' tetapi kode kelas di nama "
+                  f"file = {label} ('{CLASSES[label]}'). Label dari nama file yang dipakai.")
+        return name, f"seq{int(m.group(2))}", label
+    if folder not in CLASSES:
+        raise ValueError(f"Folder '{folder}' bukan kelas yang dikenal {CLASSES}: {path}")
+    group = re.sub(r"[\s_-]*\d+$", "", name).strip() or name
+    return name, group, CLASSES.index(folder)
+
+
+def resample_fps(pos, conf, present, src_fps, dst_fps=TARGET_FPS):
+    """Interpolasi linear sepanjang waktu ke laju dst_fps (sama seperti realtime_lstm.py),
+    supaya fitur kecepatan (selisih antar frame) sebanding antar video."""
+    T = len(pos)
+    if T < 2 or abs(src_fps - dst_fps) < 0.5:
+        return pos, conf, present
+    grid = np.arange(0, (T - 1) / src_fps + 1e-9, 1.0 / dst_fps)
+    fi = grid * src_fps
+    lo = np.floor(fi).astype(int)
+    hi = np.minimum(lo + 1, T - 1)
+    a = (fi - lo).astype(np.float32)
+
+    def lerp(x):
+        w = a.reshape(-1, *([1] * (x.ndim - 1)))
+        return (x[lo] * (1 - w) + x[hi] * w).astype(np.float32)
+    return lerp(pos), lerp(conf), lerp(present)
+
+
+def load_clip(path):
+    """CSV keypoint -> (pos, conf, present) yang sudah dipra-proses dan berlaju TARGET_FPS."""
+    df = pd.read_csv(path)
+    fps = float(df["fps"].iloc[0]) if "fps" in df.columns and len(df) else TARGET_FPS  # CSV lama = 30 FPS
+    kpts, boxes = select_two_persons(df)
+    pos, conf, present = fill_and_normalize(kpts, boxes)
+    return resample_fps(pos, conf, present, fps), fps
 
 
 def select_two_persons(df):
@@ -146,30 +196,33 @@ def fill_and_normalize(kpts, boxes):
     return pos.astype(np.float32), conf, present.astype(np.float32)
 
 
+def _csv_signature(folder):
+    """Daftar (nama, ukuran, waktu ubah) semua CSV: cache dianggap basi jika ada CSV yang berubah."""
+    return sorted((os.path.relpath(p, folder), os.path.getsize(p), int(os.path.getmtime(p)))
+                  for p in glob.glob(os.path.join(folder, "*", "*.csv")))
+
+
 def load_dataset(folder, cache):
     if cache and os.path.exists(cache):
         with open(cache, "rb") as f:
             data = pickle.load(f)
-        if data.get("folder") == os.path.abspath(folder) and data.get("n_files") == len(
-                glob.glob(os.path.join(folder, "*", "*.csv"))):
+        if data.get("folder") == os.path.abspath(folder) and data.get("signature") == _csv_signature(folder):
             print(f"Memakai cache pra-proses: {cache}")
             return data["samples"]
     samples = []
     paths = sorted(glob.glob(os.path.join(folder, "*", "*.csv")))
+    n_resampled = 0
     for p in paths:
         name, seq, label = parse_name(p)
-        folder_label = os.path.basename(os.path.dirname(p))
-        if CLASSES[label] != folder_label:
-            print(f"PERINGATAN: {name} ada di folder '{folder_label}' tetapi kode kelas di nama "
-                  f"file = {label} ('{CLASSES[label]}'). Label dari nama file yang dipakai.")
-        df = pd.read_csv(p)
-        kpts, boxes = select_two_persons(df)
-        pos, conf, present = fill_and_normalize(kpts, boxes)
+        (pos, conf, present), fps = load_clip(p)
+        n_resampled += abs(fps - TARGET_FPS) >= 0.5
         samples.append(dict(name=name, seq=seq, label=label, pos=pos, conf=conf, present=present))
-    print(f"{len(samples)} klip dimuat dari {folder}")
+    print(f"{len(samples)} klip dimuat dari {folder}"
+          + (f" ({n_resampled} klip di-resample ke {TARGET_FPS:.0f} FPS)" if n_resampled else ""))
     if cache:
         with open(cache, "wb") as f:
-            pickle.dump({"folder": os.path.abspath(folder), "n_files": len(paths), "samples": samples}, f)
+            pickle.dump({"folder": os.path.abspath(folder), "signature": _csv_signature(folder),
+                         "samples": samples}, f)
     return samples
 
 
@@ -381,8 +434,7 @@ def main():
         cfg = ckpt["config"]
         model = LSTMClassifier(hidden=cfg["hidden"], layers=cfg["layers"], dropout=cfg["dropout"])
         model.load_state_dict(ckpt["state_dict"])
-        kpts, boxes = select_two_persons(pd.read_csv(args.predict))
-        pos, conf, present = fill_and_normalize(kpts, boxes)
+        (pos, conf, present), _ = load_clip(args.predict)
         prob = predict(model, [dict(pos=pos, conf=conf, present=present, label=0)], cfg["seq_len"])[0]
         for i in np.argsort(-prob):
             print(f"{CLASSES[i]:12s} {prob[i]:.3f}")

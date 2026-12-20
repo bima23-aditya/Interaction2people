@@ -1,0 +1,23 @@
+Akurasi cross-validation (10-fold per sekuens): 0.762 ± 0.269
+Akurasi gabungan: 0.781
+
+              precision    recall  f1-score   support
+
+  hand shake      0.714     0.909     0.800        22
+     hugging      0.909     0.870     0.889        23
+        kick      0.629     0.880     0.733        25
+   pointting      0.864     0.576     0.691        33
+    punching      0.750     0.643     0.692        28
+        push      0.917     0.917     0.917        24
+
+    accuracy                          0.781       155
+   macro avg      0.797     0.799     0.787       155
+weighted avg      0.799     0.781     0.778       155
+
+Confusion matrix:
+[[20  1  1  0  0  0]
+ [ 0 20  0  1  1  1]
+ [ 0  0 22  0  3  0]
+ [ 1  1 12 19  0  0]
+ [ 7  0  0  2 18  1]
+ [ 0  0  0  0  2 22]]

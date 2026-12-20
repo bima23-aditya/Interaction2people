@@ -1,0 +1,15 @@
+# PyTorch versi GPU (CUDA 12.8) — install DULU dengan:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# lalu:
+#   pip install -r requirements.txt
+torch
+torchvision
+ultralytics
+lap            # dibutuhkan tracker ByteTrack (Ultralytics)
+mediapipe
+opencv-python
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
