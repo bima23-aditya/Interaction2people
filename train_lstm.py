@@ -1,13 +1,19 @@
 """
 Klasifikasi interaksi manusia (UT-Interaction) dari keypoint YOLO-Pose menggunakan LSTM.
 
-Kelas: hand shake, hugging, kick, pointting, punching, push
+Kelas: hand shake, hugging, kick, pointting, punching, push, random (tidak ada interaksi)
+
+Data: keypoints/data_train (training) dan keypoints/data_uji (pengujian), hasil extract_keypoints.py.
 
 Pemakaian:
-    python train_lstm.py                       # cross-validation 10-fold + latih model final
-    python train_lstm.py --no-cv               # langsung latih model final saja
-    python train_lstm.py --predict keypoints/kick/1_1_2_keypoints.csv   # prediksi 1 file CSV
+    python train_lstm.py                       # CV 10-fold (data train) + model final + uji di data uji
+    python train_lstm.py --no-cv               # langsung latih model final, lalu uji di data uji
+    python train_lstm.py --test-only           # hanya uji model tersimpan di --out-dir pada data uji
+    python train_lstm.py --predict keypoints/data_uji/kick/"Kicking New_01_keypoints.csv"   # 1 file CSV
     python train_lstm.py --device cuda          # latih di GPU (default auto: GPU jika tersedia)
+
+Output di --out-dir: lstm_interaction.pt, cv_* (cross-validation data train), test_* (data uji):
+report .txt, confusion matrix .png, prediksi per video .csv.
 
 Alur:
   1. Pra-proses tiap CSV -> sekuens 2 orang utama (slot kiri & kanan):
@@ -40,7 +46,24 @@ from scipy.optimize import linear_sum_assignment
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.model_selection import GroupKFold
 
-CLASSES = ["hand shake", "hugging", "kick", "pointting", "punching", "push"]
+CLASSES = ["hand shake", "hugging", "kick", "pointting", "punching", "push", "random"]
+# nama folder -> kelas (folder data_uji memakai nama lain, mis. 'Handshake', 'Kicking New', 'Pushing')
+CLASS_ALIASES = {
+    "hand shake": "hand shake", "handshake": "hand shake", "hand_shake": "hand shake", "handshaking": "hand shake",
+    "hugging": "hugging", "huging": "hugging", "hug": "hugging",
+    "kick": "kick", "kicking": "kick",
+    "pointting": "pointting", "pointing": "pointting", "point": "pointting",
+    "punching": "punching", "punch": "punching",
+    "push": "push", "pushing": "push",
+    "random": "random",
+}
+
+
+def canonical_class(folder):
+    """Nama folder -> nama kelas resmi, atau None jika tidak dikenal.
+    Akhiran ' New' / ' AI' diabaikan: 'Kicking New' -> 'kick'."""
+    key = re.sub(r"[\s_-]+(new|ai)$", "", folder.strip().lower()).strip()
+    return CLASS_ALIASES.get(key)
 # indeks kiri<->kanan COCO untuk augmentasi cermin
 FLIP_IDX = [0, 2, 1, 4, 3, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13, 16, 15]
 N_KP = 17
@@ -60,19 +83,20 @@ def parse_name(path):
       dan test sekaligus saat cross-validation."""
     name = os.path.basename(path).replace("_keypoints.csv", "")
     folder = os.path.basename(os.path.dirname(path))
+    folder_cls = canonical_class(folder)
     m = re.match(r"^(\d+)_(\d+)_(\d+)$", name)
     if m:
         label = int(m.group(3))
         if label >= len(CLASSES):
             raise ValueError(f"Kode kelas {label} di nama file tidak dikenal: {path}")
-        if CLASSES[label] != folder:
+        if CLASSES[label] != folder_cls:
             print(f"PERINGATAN: {name} ada di folder '{folder}' tetapi kode kelas di nama "
                   f"file = {label} ('{CLASSES[label]}'). Label dari nama file yang dipakai.")
         return name, f"seq{int(m.group(2))}", label
-    if folder not in CLASSES:
+    if folder_cls is None:
         raise ValueError(f"Folder '{folder}' bukan kelas yang dikenal {CLASSES}: {path}")
-    group = re.sub(r"[\s_-]*\d+$", "", name).strip() or name
-    return name, group, CLASSES.index(folder)
+    group = re.sub(r"[\s_-]*\d+[a-z]?$", "", name).strip() or name
+    return name, group, CLASSES.index(folder_cls)
 
 
 def resample_fps(pos, conf, present, src_fps, dst_fps=TARGET_FPS):
@@ -370,9 +394,41 @@ def save_confusion(cm, path, title):
     plt.close(fig)
 
 
+def cv_groups(samples):
+    """Grup cross-validation. Jika SELURUH klip suatu kelas ada di satu grup (mis. semua 'random' =
+    grup 'video'), fold yang mengujinya tidak punya contoh kelas itu untuk dilatih -> untuk kelas
+    seperti itu tiap klip dijadikan grup sendiri."""
+    groups = np.array([s["seq"] for s in samples], dtype=object)
+    labels = np.array([s["label"] for s in samples])
+    for c in np.unique(labels):
+        m = labels == c
+        if len(set(groups[m])) == 1 and m.sum() > 1:
+            groups[m] = [f"{s['seq']}#{s['name']}" for s, k in zip(samples, m) if k]
+    return groups.astype(str)
+
+
+def write_report(y_true, y_pred, names, out_dir, prefix, title, header=""):
+    """Simpan classification report, confusion matrix (txt + png) dan prediksi per video."""
+    y_true, y_pred = np.array(y_true), np.array(y_pred)
+    acc = float((y_true == y_pred).mean()) if len(y_true) else 0.0
+    report = classification_report(y_true, y_pred, labels=range(len(CLASSES)), target_names=CLASSES,
+                                   digits=3, zero_division=0)
+    cm = confusion_matrix(y_true, y_pred, labels=range(len(CLASSES)))
+    summary = f"{header}Akurasi: {acc:.3f}\n\n{report}"
+    print("\n" + summary)
+    print("Confusion matrix (baris = asli, kolom = prediksi):\n", cm)
+    with open(os.path.join(out_dir, f"{prefix}_report.txt"), "w", encoding="utf-8") as f:
+        f.write(summary + "\nConfusion matrix (baris = asli, kolom = prediksi):\n" + str(cm) + "\n")
+    pd.DataFrame({"video": names, "label": [CLASSES[i] for i in y_true],
+                  "prediksi": [CLASSES[i] for i in y_pred]}).to_csv(
+        os.path.join(out_dir, f"{prefix}_predictions.csv"), index=False)
+    save_confusion(cm, os.path.join(out_dir, f"{prefix}_confusion_matrix.png"), f"{title} (acc {acc:.2f})")
+    return acc
+
+
 def cross_validate(samples, args):
     labels = np.array([s["label"] for s in samples])
-    groups = np.array([s["seq"] for s in samples])
+    groups = cv_groups(samples)
     gkf = GroupKFold(n_splits=args.folds)
     y_true, y_pred, names, fold_acc = [], [], [], []
     for k, (tr, te) in enumerate(gkf.split(samples, labels, groups)):
@@ -388,26 +444,37 @@ def cross_validate(samples, args):
         y_pred += pred.tolist()
         names += [samples[i]["name"] for i in te]
 
-    y_true, y_pred = np.array(y_true), np.array(y_pred)
-    report = classification_report(y_true, y_pred, labels=range(len(CLASSES)), target_names=CLASSES, digits=3)
-    cm = confusion_matrix(y_true, y_pred, labels=range(len(CLASSES)))
-    summary = (f"Akurasi cross-validation ({args.folds}-fold per sekuens): "
-               f"{np.mean(fold_acc):.3f} ± {np.std(fold_acc):.3f}\n"
-               f"Akurasi gabungan: {(y_true == y_pred).mean():.3f}\n\n{report}")
-    print("\n" + summary)
-    print("Confusion matrix (baris = asli, kolom = prediksi):\n", cm)
-    with open(os.path.join(args.out_dir, "cv_report.txt"), "w") as f:
-        f.write(summary + "\nConfusion matrix:\n" + str(cm) + "\n")
-    pd.DataFrame({"video": names, "label": [CLASSES[i] for i in y_true],
-                  "prediksi": [CLASSES[i] for i in y_pred]}).to_csv(
-        os.path.join(args.out_dir, "cv_predictions.csv"), index=False)
-    save_confusion(cm, os.path.join(args.out_dir, "confusion_matrix.png"),
-                   f"LSTM, CV {args.folds}-fold (acc {(y_true == y_pred).mean():.2f})")
+    write_report(y_true, y_pred, names, args.out_dir, "cv", f"CV {args.folds}-fold (data train)",
+                 header=f"Cross-validation {args.folds}-fold pada data train, akurasi per fold: "
+                        f"{np.mean(fold_acc):.3f} ± {np.std(fold_acc):.3f}\n")
+
+
+def load_model(path):
+    ckpt = torch.load(path, weights_only=False, map_location="cpu")
+    cfg, classes = ckpt["config"], ckpt.get("classes", CLASSES)
+    model = LSTMClassifier(hidden=cfg["hidden"], layers=cfg["layers"], dropout=cfg["dropout"],
+                           n_classes=len(classes))
+    model.load_state_dict(ckpt["state_dict"])
+    return model, cfg, classes
+
+
+def evaluate_test(model, args):
+    """Uji model final pada data uji (folder terpisah, tidak pernah dipakai training)."""
+    test = load_dataset(args.test, os.path.join(args.out_dir, "preprocessed_test.pkl"))
+    counts = pd.Series([CLASSES[s["label"]] for s in test]).value_counts().reindex(CLASSES, fill_value=0)
+    print("Jumlah klip uji per kelas:\n" + counts.to_string())
+    probs = predict(model, test, args.seq_len)
+    write_report([s["label"] for s in test], probs.argmax(1).tolist(), [s["name"] for s in test],
+                 args.out_dir, "test", "Data uji", header=f"Evaluasi model final pada data uji ({args.test})\n")
 
 
 def main():
     p = argparse.ArgumentParser(description="Training LSTM klasifikasi interaksi dari keypoint")
-    p.add_argument("--data", default="keypoints", help="folder berisi subfolder per kelas berisi CSV")
+    p.add_argument("--data", default="keypoints/data_train", help="folder data train (subfolder per kelas berisi CSV)")
+    p.add_argument("--test", default="keypoints/data_uji", help="folder data uji untuk evaluasi model final")
+    p.add_argument("--no-test", action="store_true", help="lewati evaluasi data uji")
+    p.add_argument("--test-only", action="store_true",
+                   help="hanya evaluasi model tersimpan di --out-dir pada data uji (tanpa training)")
     p.add_argument("--out-dir", default="hasil_lstm", help="folder output model & laporan")
     p.add_argument("--seq-len", type=int, default=48, help="jumlah frame per sekuens (di-resample)")
     p.add_argument("--hidden", type=int, default=128)
@@ -430,14 +497,19 @@ def main():
     print(f"Device: {DEVICE}")
 
     if args.predict:
-        ckpt = torch.load(model_path, weights_only=False, map_location="cpu")
-        cfg = ckpt["config"]
-        model = LSTMClassifier(hidden=cfg["hidden"], layers=cfg["layers"], dropout=cfg["dropout"])
-        model.load_state_dict(ckpt["state_dict"])
+        model, cfg, classes = load_model(model_path)
         (pos, conf, present), _ = load_clip(args.predict)
         prob = predict(model, [dict(pos=pos, conf=conf, present=present, label=0)], cfg["seq_len"])[0]
         for i in np.argsort(-prob):
-            print(f"{CLASSES[i]:12s} {prob[i]:.3f}")
+            print(f"{classes[i]:12s} {prob[i]:.3f}")
+        return
+
+    if args.test_only:
+        model, cfg, classes = load_model(model_path)
+        if list(classes) != CLASSES:
+            raise SystemExit(f"Model {model_path} dilatih dengan kelas {classes}, bukan {CLASSES}. Latih ulang dulu.")
+        args.seq_len = cfg["seq_len"]
+        evaluate_test(model.to(DEVICE), args)
         return
 
     torch.set_num_threads(os.cpu_count() or 1)
@@ -455,6 +527,13 @@ def main():
     with open(os.path.join(args.out_dir, "config.json"), "w") as f:
         json.dump(vars(args), f, indent=2)
     print(f"Model disimpan: {model_path}")
+
+    if not args.no_test:
+        if os.path.isdir(args.test):
+            print("\n=== Evaluasi model final pada data uji ===")
+            evaluate_test(model.to(DEVICE), args)
+        else:
+            print(f"Folder data uji '{args.test}' tidak ada; evaluasi uji dilewati.")
 
 
 if __name__ == "__main__":

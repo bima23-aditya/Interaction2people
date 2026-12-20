@@ -1,0 +1,20 @@
+{
+  "data": "keypoints/data_train",
+  "test": "keypoints/data_uji",
+  "no_test": false,
+  "test_only": false,
+  "out_dir": "results_lstm_v3",
+  "seq_len": 48,
+  "hidden": 128,
+  "layers": 2,
+  "dropout": 0.4,
+  "epochs": 150,
+  "batch_size": 16,
+  "lr": 0.002,
+  "weight_decay": 0.01,
+  "folds": 10,
+  "seed": 42,
+  "device": "auto",
+  "no_cv": false,
+  "predict": null
+}

@@ -33,8 +33,8 @@ Cara kerja:
     konfirmasi. Kelas dengan probabilitas tertinggi ditampilkan jika >= --min-prob (default 80%),
     selain itu "Tidak yakin".
 
-Catatan: LSTM tidak punya kelas "tidak ada aksi", jadi saat orang diam pun prediksi tetap
-dipaksa ke salah satu dari 6 kelas; ambang --min-prob satu-satunya penyaring.
+Kelas 'random' (model 7 kelas) = tidak ada interaksi. Model lama 6 kelas tidak punya kelas ini,
+sehingga saat orang diam pun prediksi dipaksa ke salah satu dari 6 kelas.
 """
 import argparse
 import csv
@@ -62,7 +62,8 @@ DATASET_FPS = 30.0
 SKELETON = [(0, 1), (0, 2), (1, 3), (2, 4), (5, 6), (5, 7), (7, 9), (6, 8), (8, 10),
             (5, 11), (6, 12), (11, 12), (11, 13), (13, 15), (12, 14), (14, 16)]
 SLOT_COLORS = [(0, 200, 255), (255, 0, 200)]  # orang A (oranye), orang B (ungu)
-CLASS_COLORS = [(80, 200, 80), (200, 120, 255), (0, 80, 255), (255, 200, 0), (0, 0, 230), (0, 160, 255)]
+CLASS_COLORS = [(80, 200, 80), (200, 120, 255), (0, 80, 255), (255, 200, 0), (0, 0, 230), (0, 160, 255),
+                (170, 170, 170)]  # urutan = tl.CLASSES; 'random' (tidak ada interaksi) abu-abu
 
 
 CAM_BACKENDS = {"dshow": cv2.CAP_DSHOW, "msmf": cv2.CAP_MSMF, "v4l2": cv2.CAP_V4L2,
@@ -133,12 +134,9 @@ def pick_device(name):
 
 
 def load_lstm(path, device):
-    ckpt = torch.load(path, weights_only=False, map_location=device)
-    cfg = ckpt["config"]
-    model = tl.LSTMClassifier(hidden=cfg["hidden"], layers=cfg["layers"], dropout=cfg["dropout"])
-    model.load_state_dict(ckpt["state_dict"])
+    model, cfg, classes = tl.load_model(path)  # jumlah kelas mengikuti model (6 kelas lama / 7 dengan 'random')
     model.to(device).eval()
-    return model, cfg["seq_len"], ckpt.get("classes", tl.CLASSES)
+    return model, cfg["seq_len"], list(classes)
 
 
 def window_features(buffer, seq_len):
@@ -215,7 +213,7 @@ def main():
     ap = argparse.ArgumentParser(description="Deteksi interaksi 2 orang realtime dengan YOLO-Pose + LSTM")
     ap.add_argument("--source", default="0", help="indeks webcam (0, 1, ...) atau path video")
     ap.add_argument("--model", default="hasil_lstm/lstm_interaction.pt", help="model LSTM hasil train_lstm.py")
-    ap.add_argument("--model-pose", default="yolo26n-pose.pt", help="model YOLO-Pose (n = tercepat di CPU)")
+    ap.add_argument("--model-pose", default="yolo26m-pose.pt", help="model YOLO-Pose (n = tercepat di CPU)")
     ap.add_argument("--imgsz", type=int, default=480, help="resolusi inferensi YOLO")
     ap.add_argument("--device", default="auto",
                     help="auto | cpu | cuda | cuda:1 | 0 | mps  (auto = GPU jika tersedia)")

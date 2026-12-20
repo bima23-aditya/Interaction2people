@@ -1,0 +1,25 @@
+Evaluasi model final pada data uji (keypoints/data_uji)
+Akurasi: 0.793
+
+              precision    recall  f1-score   support
+
+  hand shake      0.762     0.800     0.780        20
+     hugging      1.000     0.950     0.974        20
+        kick      0.941     0.800     0.865        20
+   pointting      0.700     0.700     0.700        20
+    punching      0.667     0.800     0.727        20
+        push      0.842     0.800     0.821        20
+      random      0.700     0.700     0.700        20
+
+    accuracy                          0.793       140
+   macro avg      0.802     0.793     0.795       140
+weighted avg      0.802     0.793     0.795       140
+
+Confusion matrix (baris = asli, kolom = prediksi):
+[[16  0  0  0  3  1  0]
+ [ 0 19  0  0  1  0  0]
+ [ 0  0 16  0  1  1  2]
+ [ 1  0  1 14  0  0  4]
+ [ 3  0  0  0 16  1  0]
+ [ 1  0  0  0  3 16  0]
+ [ 0  0  0  6  0  0 14]]

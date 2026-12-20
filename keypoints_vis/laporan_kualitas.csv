@@ -1,156 +1,332 @@
-﻿status,kelas,video,frame,pct_2_orang,pct_A_hilang,pct_B_hilang,celah_terpanjang,conf_tubuh_rata2,pct_kp_lemah,lompatan,ganti_track_id,frame_ada_penonton,masalah
-JELEK,pointting,38_17_3,79,5.1,94.9,0.0,75,0.861,4.8,0,0,0,A hilang: 0-74 | A kp lemah: 75-78
-JELEK,pointting,51_19_3,109,22.0,78.0,0.0,85,0.758,18.0,0,0,0,A hilang: 24-108 | A kp lemah: 0-23
-JELEK,pointting,28_15_3,88,29.5,70.5,0.0,59,0.77,21.1,2,3,35,"A hilang: 0-58, 60-62 | A lompatan: 73, 85 | A kp lemah: 63-72, 74-84"
-JELEK,hugging,Hugging AI_1,185,47.6,0.0,52.4,97,0.904,0.0,0,1,0,B hilang: 64-160
-JELEK,pointting,33_6_3,127,48.8,0.0,51.2,60,0.788,21.7,3,5,36,"B hilang: 42-46, 67-126 | B lompatan: 28, 32, 36 | B kp lemah: 0-21, 29-31, 33-35, 37-41, 58-62"
-JELEK,hugging,9_12_1,136,59.6,27.9,12.5,12,0.859,0.0,0,3,0,"A hilang: 60-68, 70-74, 77-80, 83-88, 91-102 | B hilang: 51-59"
-JELEK,hugging,14_3_1,168,60.7,0.0,39.3,66,0.904,0.0,0,2,0,B hilang: 56-121
-JELEK,hugging,19_14_1,150,65.3,1.3,33.3,47,0.905,0.0,0,1,30,"B hilang: 40-86, 93-95"
-JELEK,hugging,36_17_1,145,65.5,0.0,34.5,48,0.888,0.0,0,1,0,B hilang: 45-92
-JELEK,hugging,27_5_1,145,66.2,0.0,33.8,49,0.89,0.0,0,1,0,B hilang: 54-102
-JELEK,punching,0_11_4,97,67.0,33.0,0.0,32,0.918,3.7,0,0,0,A hilang: 65-96 | A kp lemah: 61-64
-JELEK,hugging,19_4_1,157,68.2,0.0,31.8,50,0.908,0.0,0,1,0,B hilang: 57-106
-JELEK,hugging,14_13_1,122,68.9,1.6,29.5,36,0.91,0.0,0,2,17,B hilang: 45-80
-JELEK,hugging,44_18_1,155,69.0,31.0,0.0,37,0.883,0.0,0,1,92,"A hilang: 53-63, 67-103"
-JELEK,hugging,2_1_1,172,73.3,8.1,18.6,31,0.914,1.3,0,4,0,A hilang: 108-119 | A kp lemah: 104-107 | B hilang: 71-101
-JELEK,hugging,Hugging AI_2,193,89.1,9.8,1.0,13,0.824,9.3,6,14,92,"A hilang: 45-57 | A lompatan: 78, 80 | B lompatan: 73-74, 82, 116 | B kp lemah: 83-102, 104-115"
-JELEK,punching,Punching AI_7,66,98.5,1.5,0.0,1,0.75,26.0,4,7,62,"A lompatan: 26, 28-30 | B kp lemah: 3-29, 36-42"
-JELEK,hugging,24_15_1,133,100.0,0.0,0.0,0,0.843,4.9,6,8,119,"A lompatan: 47, 61, 63, 68-69, 99 | A kp lemah: 48-60"
-JELEK,hugging,49_19_1,134,100.0,0.0,0.0,0,0.826,14.6,6,8,89,"B lompatan: 46, 86, 90-91, 93-94 | B kp lemah: 47-85"
-JELEK,kick,34_16_2,105,100.0,0.0,0.0,0,0.879,0.0,6,6,35,B lompatan: 99-104
-JELEK,push,35_16_5,115,100.0,0.0,0.0,0,0.879,0.0,5,5,115,"B lompatan: 27, 35, 43, 46, 56"
-CEK,hugging,40_7_1,147,68.0,0.7,31.3,23,0.881,0.0,0,1,0,"B hilang: 48-61, 64-86, 96-100"
-CEK,push,Pushing AI_3,56,73.2,25.0,1.8,6,0.917,3.1,0,2,0,"A hilang: 43-48, 50-55"
-CEK,push,5_1_5,111,73.9,26.1,0.0,29,0.927,1.6,0,0,0,A hilang: 82-110 | A kp lemah: 79-81
-CEK,hugging,5_11_1,132,77.3,17.4,5.3,9,0.91,0.0,0,4,0,"A hilang: 47-55, 68-72, 82-86 | B hilang: 37-40"
-CEK,hugging,32_16_1,120,78.3,0.0,21.7,9,0.869,0.0,0,0,0,"B hilang: 58-66, 68-73, 80-84"
-CEK,punching,43_18_4,98,79.6,20.4,0.0,13,0.903,4.5,0,1,98,"A hilang: 66-72, 85-97 | A kp lemah: 61-65"
-CEK,push,23_4_5,109,79.8,20.2,0.0,22,0.882,4.1,0,0,0,A hilang: 87-108 | A kp lemah: 79-86
-CEK,hugging,32_6_1,169,79.9,0.0,20.1,30,0.881,0.7,0,2,36,B hilang: 65-94
-CEK,push,7_2_5,99,80.8,0.0,19.2,19,0.877,3.9,0,0,0,B hilang: 80-98 | B kp lemah: 73-79
-CEK,hugging,47_8_1,159,82.4,17.6,0.0,10,0.859,0.0,2,4,138,"A hilang: 50-53, 64-67, 69-78, 96-102 | A lompatan: 85-86"
-CEK,hugging,Hugging AI_3,165,82.4,0.0,17.6,27,0.887,0.0,0,2,0,B hilang: 75-101
-CEK,punching,Punching AI_4,58,84.5,15.5,0.0,4,0.918,7.5,0,1,0,"A hilang: 43-46, 52-55 | A kp lemah: 47-51"
-CEK,hugging,53_9_1,146,84.9,0.0,15.1,10,0.88,0.0,0,1,0,B hilang: 52-61
-CEK,hugging,54_20_1,131,86.3,0.0,13.7,11,0.87,0.0,0,2,69,B hilang: 47-57
-CEK,hugging,58_10_1,132,86.4,0.0,13.6,10,0.854,0.0,0,0,71,"B hilang: 45-54, 82-86"
-CEK,punching,0_1_4,108,87.0,13.0,0.0,14,0.895,3.5,0,0,0,A hilang: 94-107 | A kp lemah: 87-93
-CEK,punching,Punching AI_8,71,98.6,0.0,1.4,1,0.915,0.0,1,2,1,A lompatan: 2
-CEK,pointting,Pointing AI_2,128,99.2,0.0,0.8,1,0.864,1.2,1,2,124,B lompatan: 109 | B kp lemah: 0-2
-CEK,hand shake,31_16_0,130,100.0,0.0,0.0,0,0.899,0.0,1,1,112,B lompatan: 107
-CEK,push,46_18_5,135,100.0,0.0,0.0,0,0.843,14.8,1,1,135,"A lompatan: 99 | A kp lemah: 94-98, 100-134"
-BAGUS,pointting,Pointing AI_1,124,93.5,6.5,6.5,8,0.914,0.0,0,0,0,A hilang: 0-7 | B hilang: 0-7
-BAGUS,push,Pushing AI_4,96,94.8,5.2,0.0,5,0.929,0.0,0,0,13,A hilang: 0-4
-BAGUS,hugging,10_2_1,133,96.2,0.0,3.8,2,0.889,0.0,0,0,0,
-BAGUS,punching,Punching AI_3,60,96.7,3.3,1.7,1,0.903,2.6,0,2,0,A kp lemah: 50-52
-BAGUS,punching,Punching AI_6,60,98.3,1.7,1.7,1,0.943,0.0,0,2,0,
-BAGUS,punching,Punching AI_5,73,98.6,1.4,0.0,1,0.913,0.7,0,1,0,
-BAGUS,punching,Punching AI_2,86,98.8,1.2,1.2,1,0.943,0.0,0,3,0,
-BAGUS,kick,Kicking 4,111,99.1,0.9,0.9,1,0.896,2.7,0,8,0,A kp lemah: 68-72
-BAGUS,kick,Kicking 2,123,99.2,0.8,0.8,1,0.939,4.5,0,2,0,B kp lemah: 4-13
-BAGUS,kick,Kicking 3,118,99.2,0.8,0.0,1,0.93,0.0,0,3,2,
-BAGUS,pointting,11_2_3,133,100.0,0.0,0.0,0,0.849,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,15_13_3,150,100.0,0.0,0.0,0,0.941,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,15_3_3,139,100.0,0.0,0.0,0,0.944,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,21_14_3,115,100.0,0.0,0.0,0,0.941,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,22_4_3,81,100.0,0.0,0.0,0,0.854,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,28_5_3,146,100.0,0.0,0.0,0,0.859,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,30_16_3,124,100.0,0.0,0.0,0,0.868,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,39_7_3,116,100.0,0.0,0.0,0,0.863,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,3_1_3,126,100.0,0.0,0.0,0,0.854,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,45_18_3,132,100.0,0.0,0.0,0,0.925,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,46_8_3,133,100.0,0.0,0.0,0,0.94,0.0,0,0,57,klip 1 orang (A)
-BAGUS,pointting,48_9_3,129,100.0,0.0,0.0,0,0.952,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,4_11_3,106,100.0,0.0,0.0,0,0.936,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,57_10_3,89,100.0,0.0,0.0,0,0.912,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,57_20_3,90,100.0,0.0,0.0,0,0.854,0.0,0,0,0,klip 1 orang (A)
-BAGUS,pointting,7_12_3,125,100.0,0.0,0.0,0,0.852,0.0,0,0,0,klip 1 orang (A)
-BAGUS,kick,13_3_2,98,100.0,0.0,0.0,0,0.949,0.0,0,0,0,
-BAGUS,hand shake,17_13_0,119,100.0,0.0,0.0,0,0.904,0.0,0,0,0,
-BAGUS,hand shake,17_3_0,121,100.0,0.0,0.0,0,0.945,0.0,0,0,0,
-BAGUS,hand shake,18_14_0,129,100.0,0.0,0.0,0,0.905,0.0,0,0,0,
-BAGUS,hand shake,21_4_0,147,100.0,0.0,0.0,0,0.909,0.0,0,0,0,
-BAGUS,hand shake,24_5_0,139,100.0,0.0,0.0,0,0.903,0.0,0,0,0,
-BAGUS,hand shake,25_15_0,98,100.0,0.0,0.0,0,0.909,0.0,0,0,0,
-BAGUS,hand shake,34_6_0,144,100.0,0.0,0.0,0,0.893,0.0,0,0,0,
-BAGUS,hand shake,35_7_0,139,100.0,0.0,0.0,0,0.908,0.0,0,0,0,
-BAGUS,hand shake,37_17_0,138,100.0,0.0,0.0,0,0.883,0.0,0,0,18,
-BAGUS,hand shake,3_11_0,126,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
-BAGUS,hand shake,41_8_0,169,100.0,0.0,0.0,0,0.904,0.0,0,0,0,
-BAGUS,hand shake,47_18_0,125,100.0,0.0,0.0,0,0.914,0.0,0,0,125,
-BAGUS,hand shake,48_19_0,135,100.0,0.0,0.0,0,0.885,0.0,0,0,135,
-BAGUS,hand shake,4_1_0,183,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
-BAGUS,hand shake,52_9_0,139,100.0,0.0,0.0,0,0.888,0.0,0,0,0,
-BAGUS,hand shake,54_10_0,119,100.0,0.0,0.0,0,0.905,0.0,0,0,0,
-BAGUS,hand shake,55_20_0,104,100.0,0.0,0.0,0,0.876,0.0,0,0,104,
-BAGUS,hand shake,6_12_0,148,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
-BAGUS,hand shake,8_2_0,123,100.0,0.0,0.0,0,0.887,0.0,0,0,0,
-BAGUS,kick,11_12_2,74,100.0,0.0,0.0,0,0.875,0.0,0,0,0,
-BAGUS,kick,13_13_2,83,100.0,0.0,0.0,0,0.961,0.0,0,0,0,
-BAGUS,kick,1_11_2,94,100.0,0.0,0.0,0,0.946,0.0,0,0,0,
-BAGUS,kick,1_1_2,118,100.0,0.0,0.0,0,0.924,0.0,0,0,0,
-BAGUS,kick,20_4_2,120,100.0,0.0,0.0,0,0.896,0.0,0,0,0,
-BAGUS,kick,23_14_2,75,100.0,0.0,0.0,0,0.934,0.0,0,0,18,
-BAGUS,kick,26_5_2,77,100.0,0.0,0.0,0,0.913,0.0,0,0,0,
-BAGUS,kick,27_15_2,80,100.0,0.0,0.0,0,0.917,0.0,0,0,0,
-BAGUS,kick,30_6_2,89,100.0,0.0,0.0,0,0.865,0.0,0,0,0,
-BAGUS,kick,38_7_2,92,100.0,0.0,0.0,0,0.898,0.0,0,0,0,
-BAGUS,kick,41_17_2,80,100.0,0.0,0.0,0,0.916,0.0,0,0,48,
-BAGUS,kick,42_18_2,95,100.0,0.0,0.0,0,0.935,0.0,0,0,95,
-BAGUS,kick,42_8_2,96,100.0,0.0,0.0,0,0.916,0.0,0,0,17,
-BAGUS,kick,50_9_2,89,100.0,0.0,0.0,0,0.907,0.0,0,0,0,
-BAGUS,kick,53_19_2,87,100.0,0.0,0.0,0,0.91,0.0,0,0,86,
-BAGUS,kick,59_10_2,94,100.0,0.0,0.0,0,0.872,0.0,0,0,49,
-BAGUS,kick,59_20_2,89,100.0,0.0,0.0,0,0.859,0.0,0,0,55,
-BAGUS,kick,9_2_2,91,100.0,0.0,0.0,0,0.886,0.0,0,0,0,
-BAGUS,punching,10_12_4,52,100.0,0.0,0.0,0,0.891,0.0,0,0,0,
-BAGUS,punching,12_13_4,80,100.0,0.0,0.0,0,0.972,0.0,0,0,0,
-BAGUS,punching,12_3_4,95,100.0,0.0,0.0,0,0.922,0.0,0,0,0,
-BAGUS,punching,18_4_4,106,100.0,0.0,0.0,0,0.906,0.0,0,0,0,
-BAGUS,punching,22_14_4,98,100.0,0.0,0.0,0,0.909,0.0,0,0,90,
-BAGUS,punching,25_5_4,60,100.0,0.0,0.0,0,0.911,0.0,0,0,37,
-BAGUS,punching,26_15_4,63,100.0,0.0,0.0,0,0.92,0.0,0,0,63,
-BAGUS,punching,33_16_4,74,100.0,0.0,0.0,0,0.914,0.0,0,0,0,
-BAGUS,punching,37_7_4,110,100.0,0.0,0.0,0,0.924,0.0,0,0,0,
-BAGUS,punching,40_17_4,87,100.0,0.0,0.0,0,0.894,0.0,0,0,11,
-BAGUS,punching,43_8_4,84,100.0,0.0,0.0,0,0.9,0.0,0,0,77,
-BAGUS,punching,44_8_4,59,100.0,0.0,0.0,0,0.895,0.0,0,0,59,
-BAGUS,punching,50_19_4,86,100.0,0.0,0.0,0,0.885,0.0,0,0,85,
-BAGUS,punching,51_9_4,114,100.0,0.0,0.0,0,0.92,0.0,0,0,0,
-BAGUS,punching,55_10_4,87,100.0,0.0,0.0,0,0.925,0.0,0,0,12,
-BAGUS,punching,58_20_4,74,100.0,0.0,0.0,0,0.915,0.0,0,0,57,
-BAGUS,punching,6_2_4,101,100.0,0.0,0.0,0,0.864,0.0,0,0,0,
-BAGUS,push,16_13_5,86,100.0,0.0,0.0,0,0.938,0.0,0,0,0,
-BAGUS,push,16_3_5,143,100.0,0.0,0.0,0,0.904,2.1,0,0,0,A kp lemah: 123-128
-BAGUS,push,20_14_5,105,100.0,0.0,0.0,0,0.913,0.0,0,0,99,
-BAGUS,push,29_15_5,100,100.0,0.0,0.0,0,0.909,0.0,0,0,0,
-BAGUS,push,29_5_5,105,100.0,0.0,0.0,0,0.913,0.0,0,0,57,
-BAGUS,push,2_11_5,85,100.0,0.0,0.0,0,0.911,0.0,0,0,0,
-BAGUS,push,31_6_5,122,100.0,0.0,0.0,0,0.895,0.0,0,0,88,
-BAGUS,push,36_7_5,107,100.0,0.0,0.0,0,0.9,0.0,0,0,0,
-BAGUS,push,39_17_5,95,100.0,0.0,0.0,0,0.905,0.0,0,0,39,
-BAGUS,push,45_8_5,102,100.0,0.0,0.0,0,0.83,8.8,0,0,102,A kp lemah: 84-101
-BAGUS,push,49_9_5,117,100.0,0.0,0.0,0,0.894,0.0,0,0,0,
-BAGUS,push,52_19_5,95,100.0,0.0,0.0,0,0.868,0.0,0,0,93,
-BAGUS,push,56_10_5,87,100.0,0.0,0.0,0,0.901,0.0,0,0,0,
-BAGUS,push,56_20_5,98,100.0,0.0,0.0,0,0.913,0.0,0,0,98,
-BAGUS,push,8_12_5,103,100.0,0.0,0.0,0,0.929,0.0,0,0,0,
-BAGUS,hand shake,Handshake AI_1,163,100.0,0.0,0.0,0,0.927,0.0,0,0,0,
-BAGUS,hand shake,Handshake AI_2,148,100.0,0.0,0.0,0,0.929,0.0,0,0,0,
-BAGUS,kick,Kicking 1,111,100.0,0.0,0.0,0,0.922,0.0,0,0,0,
-BAGUS,kick,Kicking 5,146,100.0,0.0,0.0,0,0.875,12.7,0,0,0,A kp lemah: 12-44
-BAGUS,pointting,Pointing AI_10,38,100.0,0.0,0.0,0,0.984,0.0,0,0,19,
-BAGUS,pointting,Pointing AI_11,24,100.0,0.0,0.0,0,0.927,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_12,29,100.0,0.0,0.0,0,0.918,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_13,46,100.0,0.0,0.0,0,0.908,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_3,72,100.0,0.0,0.0,0,0.941,0.7,0,0,1,
-BAGUS,pointting,Pointing AI_4,95,100.0,0.0,0.0,0,0.877,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_5,52,100.0,0.0,0.0,0,0.94,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_6,60,100.0,0.0,0.0,0,0.955,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_7,64,100.0,0.0,0.0,0,0.935,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_8,59,100.0,0.0,0.0,0,0.893,0.0,0,0,0,
-BAGUS,pointting,Pointing AI_9,57,100.0,0.0,0.0,0,0.924,0.0,0,0,53,
-BAGUS,punching,Punching AI_1,94,100.0,0.0,0.0,0,0.95,0.0,0,0,0,
-BAGUS,push,Pushing AI_1,68,100.0,0.0,0.0,0,0.923,1.5,0,0,0,
-BAGUS,push,Pushing AI_2,72,100.0,0.0,0.0,0,0.936,0.0,0,0,0,
+﻿split,status,kelas,video,frame,pct_2_orang,pct_A_hilang,pct_B_hilang,celah_terpanjang,conf_tubuh_rata2,pct_kp_lemah,lompatan,ganti_track_id,frame_ada_penonton,masalah
+data_train,JELEK,pointting,38_17_3,79,5.1,94.9,0.0,75,0.861,4.8,0,0,0,A hilang: 0-74 | A kp lemah: 75-78
+data_train,JELEK,pointting,51_19_3,109,22.0,78.0,0.0,85,0.758,18.0,0,0,0,A hilang: 24-108 | A kp lemah: 0-23
+data_train,JELEK,pointting,28_15_3,88,29.5,70.5,0.0,59,0.77,21.1,2,3,35,"A hilang: 0-58, 60-62 | A lompatan: 73, 85 | A kp lemah: 63-72, 74-84"
+data_train,JELEK,hugging,Hugging AI_1,185,47.6,0.0,52.4,97,0.904,0.0,0,1,0,B hilang: 64-160
+data_train,JELEK,pointting,33_6_3,127,48.8,0.0,51.2,60,0.788,21.7,3,5,36,"B hilang: 42-46, 67-126 | B lompatan: 28, 32, 36 | B kp lemah: 0-21, 29-31, 33-35, 37-41, 58-62"
+data_train,JELEK,hugging,9_12_1,136,59.6,27.9,12.5,12,0.859,0.0,0,3,0,"A hilang: 60-68, 70-74, 77-80, 83-88, 91-102 | B hilang: 51-59"
+data_train,JELEK,hugging,14_3_1,168,60.7,0.0,39.3,66,0.904,0.0,0,2,0,B hilang: 56-121
+data_train,JELEK,hugging,19_14_1,150,65.3,1.3,33.3,47,0.905,0.0,0,1,30,"B hilang: 40-86, 93-95"
+data_train,JELEK,hugging,36_17_1,145,65.5,0.0,34.5,48,0.888,0.0,0,1,0,B hilang: 45-92
+data_train,JELEK,hugging,27_5_1,145,66.2,0.0,33.8,49,0.89,0.0,0,1,0,B hilang: 54-102
+data_train,JELEK,punching,0_11_4,97,67.0,33.0,0.0,32,0.918,3.7,0,0,0,A hilang: 65-96 | A kp lemah: 61-64
+data_train,JELEK,hugging,19_4_1,157,68.2,0.0,31.8,50,0.908,0.0,0,1,0,B hilang: 57-106
+data_train,JELEK,hugging,14_13_1,122,68.9,1.6,29.5,36,0.91,0.0,0,2,17,B hilang: 45-80
+data_train,JELEK,hugging,44_18_1,155,69.0,31.0,0.0,37,0.883,0.0,0,1,92,"A hilang: 53-63, 67-103"
+data_train,JELEK,hugging,2_1_1,172,73.3,8.1,18.6,31,0.914,1.3,0,4,0,A hilang: 108-119 | A kp lemah: 104-107 | B hilang: 71-101
+data_train,JELEK,random,video_016,150,78.0,0.0,22.0,19,0.687,62.2,0,1,0,"A kp lemah: 0-149 | B hilang: 30-48, 64-77 | B kp lemah: 49-56, 58-63"
+data_train,JELEK,hugging,Hugging AI_24,205,82.4,0.0,17.6,36,0.924,0.0,0,1,0,B hilang: 87-122
+data_train,JELEK,random,video_019,150,83.3,16.7,0.0,22,0.729,54.5,0,1,1,"A hilang: 24-45, 47-49 | A kp lemah: 50-55, 100-109, 133-135, 137-145 | B kp lemah: 0-118"
+data_train,JELEK,hugging,Hugging AI_2,193,89.1,9.8,1.0,13,0.824,9.3,6,14,92,"A hilang: 45-57 | A lompatan: 78, 80 | B lompatan: 73-74, 82, 116 | B kp lemah: 83-102, 104-115"
+data_train,JELEK,random,video_005,150,96.0,4.0,0.0,6,0.758,43.2,0,0,0,"A hilang: 42-47 | A kp lemah: 137-140 | B kp lemah: 12-68, 70-78, 89-93, 98-148"
+data_train,JELEK,punching,Punching AI_7,66,98.5,1.5,0.0,1,0.75,26.0,4,7,62,"A lompatan: 26, 28-30 | B kp lemah: 3-29, 36-42"
+data_train,JELEK,hugging,24_15_1,133,100.0,0.0,0.0,0,0.843,4.9,6,8,119,"A lompatan: 47, 61, 63, 68-69, 99 | A kp lemah: 48-60"
+data_train,JELEK,hugging,49_19_1,134,100.0,0.0,0.0,0,0.826,14.6,6,8,89,"B lompatan: 46, 86, 90-91, 93-94 | B kp lemah: 47-85"
+data_train,JELEK,kick,34_16_2,105,100.0,0.0,0.0,0,0.879,0.0,6,6,35,B lompatan: 99-104
+data_train,JELEK,push,35_16_5,115,100.0,0.0,0.0,0,0.879,0.0,5,5,115,"B lompatan: 27, 35, 43, 46, 56"
+data_train,JELEK,push,Pushing New_22,73,100.0,0.0,0.0,0,0.82,47.9,0,0,0,"A kp lemah: 0-55, 59-72"
+data_train,JELEK,random,video_008,150,100.0,0.0,0.0,0,0.405,84.3,0,0,0,A kp lemah: 47-149 | B kp lemah: 0-149
+data_train,JELEK,random,video_017,150,100.0,0.0,0.0,0,0.723,50.0,0,0,0,A kp lemah: 0-149
+data_train,JELEK,random,video_018,150,100.0,0.0,0.0,0,0.761,50.0,0,0,0,A kp lemah: 0-149
+data_train,CEK,hugging,40_7_1,147,68.0,0.7,31.3,23,0.881,0.0,0,1,0,"B hilang: 48-61, 64-86, 96-100"
+data_train,CEK,push,Pushing AI_3,56,73.2,25.0,1.8,6,0.917,3.1,0,2,0,"A hilang: 43-48, 50-55"
+data_train,CEK,push,5_1_5,111,73.9,26.1,0.0,29,0.927,1.6,0,0,0,A hilang: 82-110 | A kp lemah: 79-81
+data_train,CEK,hugging,Hugging AI_25,136,77.2,0.0,22.8,28,0.917,0.4,0,0,0,"B hilang: 50-77, 81-83"
+data_train,CEK,hugging,5_11_1,132,77.3,17.4,5.3,9,0.91,0.0,0,4,0,"A hilang: 47-55, 68-72, 82-86 | B hilang: 37-40"
+data_train,CEK,hugging,32_16_1,120,78.3,0.0,21.7,9,0.869,0.0,0,0,0,"B hilang: 58-66, 68-73, 80-84"
+data_train,CEK,punching,43_18_4,98,79.6,20.4,0.0,13,0.903,4.5,0,1,98,"A hilang: 66-72, 85-97 | A kp lemah: 61-65"
+data_train,CEK,push,23_4_5,109,79.8,20.2,0.0,22,0.882,4.1,0,0,0,A hilang: 87-108 | A kp lemah: 79-86
+data_train,CEK,hugging,32_6_1,169,79.9,0.0,20.1,30,0.881,0.7,0,2,36,B hilang: 65-94
+data_train,CEK,push,7_2_5,99,80.8,0.0,19.2,19,0.877,3.9,0,0,0,B hilang: 80-98 | B kp lemah: 73-79
+data_train,CEK,hugging,47_8_1,159,82.4,17.6,0.0,10,0.859,0.0,2,4,138,"A hilang: 50-53, 64-67, 69-78, 96-102 | A lompatan: 85-86"
+data_train,CEK,hugging,Hugging AI_3,165,82.4,0.0,17.6,27,0.887,0.0,0,2,0,B hilang: 75-101
+data_train,CEK,punching,Punching AI_4,58,84.5,15.5,0.0,4,0.918,7.5,0,1,0,"A hilang: 43-46, 52-55 | A kp lemah: 47-51"
+data_train,CEK,hugging,53_9_1,146,84.9,0.0,15.1,10,0.88,0.0,0,1,0,B hilang: 52-61
+data_train,CEK,hugging,54_20_1,131,86.3,0.0,13.7,11,0.87,0.0,0,2,69,B hilang: 47-57
+data_train,CEK,hugging,58_10_1,132,86.4,0.0,13.6,10,0.854,0.0,0,0,71,"B hilang: 45-54, 82-86"
+data_train,CEK,punching,0_1_4,108,87.0,13.0,0.0,14,0.895,3.5,0,0,0,A hilang: 94-107 | A kp lemah: 87-93
+data_train,CEK,random,video_013,150,89.3,0.0,10.7,15,0.857,6.0,0,1,0,"B hilang: 56-70 | B kp lemah: 47-51, 53-55, 71-77"
+data_train,CEK,punching,Punching AI_8,71,98.6,0.0,1.4,1,0.915,0.0,1,2,1,A lompatan: 2
+data_train,CEK,pointting,Pointing AI_2,128,99.2,0.0,0.8,1,0.864,1.2,1,2,124,B lompatan: 109 | B kp lemah: 0-2
+data_train,CEK,hand shake,31_16_0,130,100.0,0.0,0.0,0,0.899,0.0,1,1,112,B lompatan: 107
+data_train,CEK,kick,Kicking New_22,152,100.0,0.0,0.0,0,0.788,29.3,0,0,0,"B kp lemah: 2-65, 72-94"
+data_train,CEK,kick,Kicking New_23,144,100.0,0.0,0.0,0,0.873,19.4,0,0,0,"B kp lemah: 5-20, 28-30, 32-67"
+data_train,CEK,punching,Punching New_23,68,100.0,0.0,0.0,0,0.835,16.9,0,0,0,"B kp lemah: 0-3, 51-67"
+data_train,CEK,punching,Punching New_24,44,100.0,0.0,0.0,0,0.841,23.9,0,0,0,"B kp lemah: 20-24, 29-43"
+data_train,CEK,push,46_18_5,135,100.0,0.0,0.0,0,0.843,14.8,1,1,135,"A lompatan: 99 | A kp lemah: 94-98, 100-134"
+data_train,CEK,random,video_009,150,100.0,0.0,0.0,0,0.865,21.3,0,0,47,A kp lemah: 0-24 | B kp lemah: 0-38
+data_train,CEK,random,video_015,150,100.0,0.0,0.0,0,0.825,29.3,0,0,2,A kp lemah: 62-149
+data_train,BAGUS,pointting,Pointing AI_1,124,93.5,6.5,6.5,8,0.914,0.0,0,0,0,A hilang: 0-7 | B hilang: 0-7
+data_train,BAGUS,push,Pushing AI_4,96,94.8,5.2,0.0,5,0.929,0.0,0,0,13,A hilang: 0-4
+data_train,BAGUS,random,video_012,150,95.3,4.7,0.0,7,0.87,4.8,0,0,37,A hilang: 42-48 | B kp lemah: 83-89
+data_train,BAGUS,hugging,10_2_1,133,96.2,0.0,3.8,2,0.889,0.0,0,0,0,
+data_train,BAGUS,punching,Punching AI_3,60,96.7,3.3,1.7,1,0.903,2.6,0,2,0,A kp lemah: 50-52
+data_train,BAGUS,random,video_006,150,97.3,2.7,0.0,4,0.868,0.7,0,1,13,A hilang: 68-71
+data_train,BAGUS,random,video_011,150,97.3,0.0,2.7,4,0.861,13.2,0,0,0,A kp lemah: 90-123 | B hilang: 22-25 | B kp lemah: 19-21
+data_train,BAGUS,punching,Punching AI_6,60,98.3,1.7,1.7,1,0.943,0.0,0,2,0,
+data_train,BAGUS,punching,Punching AI_5,73,98.6,1.4,0.0,1,0.913,0.7,0,1,0,
+data_train,BAGUS,punching,Punching AI_2,86,98.8,1.2,1.2,1,0.943,0.0,0,3,0,
+data_train,BAGUS,kick,Kicking 4,111,99.1,0.9,0.9,1,0.896,2.7,0,8,0,A kp lemah: 68-72
+data_train,BAGUS,kick,Kicking 2,123,99.2,0.8,0.8,1,0.939,4.5,0,2,0,B kp lemah: 4-13
+data_train,BAGUS,kick,Kicking 3,118,99.2,0.8,0.0,1,0.93,0.0,0,3,2,
+data_train,BAGUS,hand shake,17_13_0,119,100.0,0.0,0.0,0,0.904,0.0,0,0,0,
+data_train,BAGUS,hand shake,17_3_0,121,100.0,0.0,0.0,0,0.945,0.0,0,0,0,
+data_train,BAGUS,hand shake,18_14_0,129,100.0,0.0,0.0,0,0.905,0.0,0,0,0,
+data_train,BAGUS,hand shake,21_4_0,147,100.0,0.0,0.0,0,0.909,0.0,0,0,0,
+data_train,BAGUS,hand shake,24_5_0,139,100.0,0.0,0.0,0,0.903,0.0,0,0,0,
+data_train,BAGUS,hand shake,25_15_0,98,100.0,0.0,0.0,0,0.909,0.0,0,0,0,
+data_train,BAGUS,hand shake,34_6_0,144,100.0,0.0,0.0,0,0.893,0.0,0,0,0,
+data_train,BAGUS,hand shake,35_7_0,139,100.0,0.0,0.0,0,0.908,0.0,0,0,0,
+data_train,BAGUS,hand shake,37_17_0,138,100.0,0.0,0.0,0,0.883,0.0,0,0,18,
+data_train,BAGUS,hand shake,3_11_0,126,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
+data_train,BAGUS,hand shake,41_8_0,169,100.0,0.0,0.0,0,0.904,0.0,0,0,0,
+data_train,BAGUS,hand shake,47_18_0,125,100.0,0.0,0.0,0,0.914,0.0,0,0,125,
+data_train,BAGUS,hand shake,48_19_0,135,100.0,0.0,0.0,0,0.885,0.0,0,0,135,
+data_train,BAGUS,hand shake,4_1_0,183,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
+data_train,BAGUS,hand shake,52_9_0,139,100.0,0.0,0.0,0,0.888,0.0,0,0,0,
+data_train,BAGUS,hand shake,54_10_0,119,100.0,0.0,0.0,0,0.905,0.0,0,0,0,
+data_train,BAGUS,hand shake,55_20_0,104,100.0,0.0,0.0,0,0.876,0.0,0,0,104,
+data_train,BAGUS,hand shake,6_12_0,148,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
+data_train,BAGUS,hand shake,8_2_0,123,100.0,0.0,0.0,0,0.887,0.0,0,0,0,
+data_train,BAGUS,hand shake,Handshake AI_1,163,100.0,0.0,0.0,0,0.927,0.0,0,0,0,
+data_train,BAGUS,hand shake,Handshake AI_2,148,100.0,0.0,0.0,0,0.929,0.0,0,0,0,
+data_train,BAGUS,hand shake,Handshake New_21,99,100.0,0.0,0.0,0,0.934,5.6,0,0,0,B kp lemah: 0-10
+data_train,BAGUS,hand shake,Handshake New_22,97,100.0,0.0,0.0,0,0.889,0.0,0,0,0,
+data_train,BAGUS,kick,11_12_2,74,100.0,0.0,0.0,0,0.875,0.0,0,0,0,
+data_train,BAGUS,kick,13_13_2,83,100.0,0.0,0.0,0,0.961,0.0,0,0,0,
+data_train,BAGUS,kick,13_3_2,98,100.0,0.0,0.0,0,0.949,0.0,0,0,0,
+data_train,BAGUS,kick,1_11_2,94,100.0,0.0,0.0,0,0.946,0.0,0,0,0,
+data_train,BAGUS,kick,1_1_2,118,100.0,0.0,0.0,0,0.924,0.0,0,0,0,
+data_train,BAGUS,kick,20_4_2,120,100.0,0.0,0.0,0,0.896,0.0,0,0,0,
+data_train,BAGUS,kick,23_14_2,75,100.0,0.0,0.0,0,0.934,0.0,0,0,18,
+data_train,BAGUS,kick,26_5_2,77,100.0,0.0,0.0,0,0.913,0.0,0,0,0,
+data_train,BAGUS,kick,27_15_2,80,100.0,0.0,0.0,0,0.917,0.0,0,0,0,
+data_train,BAGUS,kick,30_6_2,89,100.0,0.0,0.0,0,0.865,0.0,0,0,0,
+data_train,BAGUS,kick,38_7_2,92,100.0,0.0,0.0,0,0.898,0.0,0,0,0,
+data_train,BAGUS,kick,41_17_2,80,100.0,0.0,0.0,0,0.916,0.0,0,0,48,
+data_train,BAGUS,kick,42_18_2,95,100.0,0.0,0.0,0,0.935,0.0,0,0,95,
+data_train,BAGUS,kick,42_8_2,96,100.0,0.0,0.0,0,0.916,0.0,0,0,17,
+data_train,BAGUS,kick,50_9_2,89,100.0,0.0,0.0,0,0.907,0.0,0,0,0,
+data_train,BAGUS,kick,53_19_2,87,100.0,0.0,0.0,0,0.91,0.0,0,0,86,
+data_train,BAGUS,kick,59_10_2,94,100.0,0.0,0.0,0,0.872,0.0,0,0,49,
+data_train,BAGUS,kick,59_20_2,89,100.0,0.0,0.0,0,0.859,0.0,0,0,55,
+data_train,BAGUS,kick,9_2_2,91,100.0,0.0,0.0,0,0.886,0.0,0,0,0,
+data_train,BAGUS,kick,Kicking 1,111,100.0,0.0,0.0,0,0.922,0.0,0,0,0,
+data_train,BAGUS,kick,Kicking 5,146,100.0,0.0,0.0,0,0.875,12.7,0,0,0,A kp lemah: 12-44
+data_train,BAGUS,kick,Kicking New_21,165,100.0,0.0,0.0,0,0.848,9.1,0,0,0,"B kp lemah: 0-10, 16-28, 160-162"
+data_train,BAGUS,pointting,11_2_3,133,100.0,0.0,0.0,0,0.849,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,15_13_3,150,100.0,0.0,0.0,0,0.941,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,15_3_3,139,100.0,0.0,0.0,0,0.944,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,21_14_3,115,100.0,0.0,0.0,0,0.941,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,22_4_3,81,100.0,0.0,0.0,0,0.854,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,28_5_3,146,100.0,0.0,0.0,0,0.859,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,30_16_3,124,100.0,0.0,0.0,0,0.868,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,39_7_3,116,100.0,0.0,0.0,0,0.863,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,3_1_3,126,100.0,0.0,0.0,0,0.854,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,45_18_3,132,100.0,0.0,0.0,0,0.925,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,46_8_3,133,100.0,0.0,0.0,0,0.94,0.0,0,0,57,klip 1 orang (A)
+data_train,BAGUS,pointting,48_9_3,129,100.0,0.0,0.0,0,0.952,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,4_11_3,106,100.0,0.0,0.0,0,0.936,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,57_10_3,89,100.0,0.0,0.0,0,0.912,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,57_20_3,90,100.0,0.0,0.0,0,0.854,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,7_12_3,125,100.0,0.0,0.0,0,0.852,0.0,0,0,0,klip 1 orang (A)
+data_train,BAGUS,pointting,Pointing AI_10,38,100.0,0.0,0.0,0,0.984,0.0,0,0,19,
+data_train,BAGUS,pointting,Pointing AI_11,24,100.0,0.0,0.0,0,0.927,0.0,0,0,0,
+data_train,BAGUS,pointting,Pointing AI_12,29,100.0,0.0,0.0,0,0.918,0.0,0,0,0,
+data_train,BAGUS,pointting,Pointing AI_3,72,100.0,0.0,0.0,0,0.941,0.7,0,0,1,
+data_train,BAGUS,pointting,Pointing AI_4,95,100.0,0.0,0.0,0,0.877,0.0,0,0,0,
+data_train,BAGUS,pointting,Pointing AI_5,52,100.0,0.0,0.0,0,0.94,0.0,0,0,0,
+data_train,BAGUS,pointting,Pointing AI_6,60,100.0,0.0,0.0,0,0.955,0.0,0,0,0,
+data_train,BAGUS,pointting,Pointing AI_7,64,100.0,0.0,0.0,0,0.935,0.0,0,0,0,
+data_train,BAGUS,pointting,Pointing AI_8,59,100.0,0.0,0.0,0,0.893,0.0,0,0,0,
+data_train,BAGUS,pointting,Pointing AI_9,57,100.0,0.0,0.0,0,0.924,0.0,0,0,53,
+data_train,BAGUS,punching,10_12_4,52,100.0,0.0,0.0,0,0.891,0.0,0,0,0,
+data_train,BAGUS,punching,12_13_4,80,100.0,0.0,0.0,0,0.972,0.0,0,0,0,
+data_train,BAGUS,punching,12_3_4,95,100.0,0.0,0.0,0,0.922,0.0,0,0,0,
+data_train,BAGUS,punching,18_4_4,106,100.0,0.0,0.0,0,0.906,0.0,0,0,0,
+data_train,BAGUS,punching,22_14_4,98,100.0,0.0,0.0,0,0.909,0.0,0,0,90,
+data_train,BAGUS,punching,25_5_4,60,100.0,0.0,0.0,0,0.911,0.0,0,0,37,
+data_train,BAGUS,punching,26_15_4,63,100.0,0.0,0.0,0,0.92,0.0,0,0,63,
+data_train,BAGUS,punching,33_16_4,74,100.0,0.0,0.0,0,0.914,0.0,0,0,0,
+data_train,BAGUS,punching,37_7_4,110,100.0,0.0,0.0,0,0.924,0.0,0,0,0,
+data_train,BAGUS,punching,40_17_4,87,100.0,0.0,0.0,0,0.894,0.0,0,0,11,
+data_train,BAGUS,punching,43_8_4,84,100.0,0.0,0.0,0,0.9,0.0,0,0,77,
+data_train,BAGUS,punching,44_8_4,59,100.0,0.0,0.0,0,0.895,0.0,0,0,59,
+data_train,BAGUS,punching,50_19_4,86,100.0,0.0,0.0,0,0.885,0.0,0,0,85,
+data_train,BAGUS,punching,51_9_4,114,100.0,0.0,0.0,0,0.92,0.0,0,0,0,
+data_train,BAGUS,punching,55_10_4,87,100.0,0.0,0.0,0,0.925,0.0,0,0,12,
+data_train,BAGUS,punching,58_20_4,74,100.0,0.0,0.0,0,0.915,0.0,0,0,57,
+data_train,BAGUS,punching,6_2_4,101,100.0,0.0,0.0,0,0.864,0.0,0,0,0,
+data_train,BAGUS,punching,Punching AI_1,94,100.0,0.0,0.0,0,0.95,0.0,0,0,0,
+data_train,BAGUS,punching,Punching New_21,56,100.0,0.0,0.0,0,0.953,0.0,0,0,0,
+data_train,BAGUS,punching,Punching New_22,60,100.0,0.0,0.0,0,0.895,1.7,0,0,0,
+data_train,BAGUS,punching,Punching New_25,60,100.0,0.0,0.0,0,0.887,14.2,0,0,0,"B kp lemah: 34-39, 49-59"
+data_train,BAGUS,punching,Punching New_26b,85,100.0,0.0,0.0,0,0.898,0.0,0,0,0,
+data_train,BAGUS,push,16_13_5,86,100.0,0.0,0.0,0,0.938,0.0,0,0,0,
+data_train,BAGUS,push,16_3_5,143,100.0,0.0,0.0,0,0.904,2.1,0,0,0,A kp lemah: 123-128
+data_train,BAGUS,push,20_14_5,105,100.0,0.0,0.0,0,0.913,0.0,0,0,99,
+data_train,BAGUS,push,29_15_5,100,100.0,0.0,0.0,0,0.909,0.0,0,0,0,
+data_train,BAGUS,push,29_5_5,105,100.0,0.0,0.0,0,0.913,0.0,0,0,57,
+data_train,BAGUS,push,2_11_5,85,100.0,0.0,0.0,0,0.911,0.0,0,0,0,
+data_train,BAGUS,push,31_6_5,122,100.0,0.0,0.0,0,0.895,0.0,0,0,88,
+data_train,BAGUS,push,36_7_5,107,100.0,0.0,0.0,0,0.9,0.0,0,0,0,
+data_train,BAGUS,push,39_17_5,95,100.0,0.0,0.0,0,0.905,0.0,0,0,39,
+data_train,BAGUS,push,45_8_5,102,100.0,0.0,0.0,0,0.83,8.8,0,0,102,A kp lemah: 84-101
+data_train,BAGUS,push,49_9_5,117,100.0,0.0,0.0,0,0.894,0.0,0,0,0,
+data_train,BAGUS,push,52_19_5,95,100.0,0.0,0.0,0,0.868,0.0,0,0,93,
+data_train,BAGUS,push,56_10_5,87,100.0,0.0,0.0,0,0.901,0.0,0,0,0,
+data_train,BAGUS,push,56_20_5,98,100.0,0.0,0.0,0,0.913,0.0,0,0,98,
+data_train,BAGUS,push,8_12_5,103,100.0,0.0,0.0,0,0.929,0.0,0,0,0,
+data_train,BAGUS,push,Pushing AI_1,68,100.0,0.0,0.0,0,0.923,1.5,0,0,0,
+data_train,BAGUS,push,Pushing AI_2,72,100.0,0.0,0.0,0,0.936,0.0,0,0,0,
+data_train,BAGUS,push,Pushing New_21,74,100.0,0.0,0.0,0,0.882,2.0,0,0,0,A kp lemah: 17-19
+data_train,BAGUS,push,Pushing New_23,66,100.0,0.0,0.0,0,0.907,10.6,0,0,0,B kp lemah: 0-13
+data_train,BAGUS,push,Pushing New_24,58,100.0,0.0,0.0,0,0.884,7.8,0,0,0,A kp lemah: 49-57
+data_train,BAGUS,push,Pushing New_25,66,100.0,0.0,0.0,0,0.903,0.0,0,0,0,
+data_train,BAGUS,random,video_001,300,100.0,0.0,0.0,0,0.852,13.8,0,0,0,A kp lemah: 0-72 | B kp lemah: 1-10
+data_train,BAGUS,random,video_002,150,100.0,0.0,0.0,0,0.897,0.0,0,0,0,
+data_train,BAGUS,random,video_003,150,100.0,0.0,0.0,0,0.982,0.0,0,0,29,
+data_train,BAGUS,random,video_004,150,100.0,0.0,0.0,0,0.926,0.0,0,0,59,
+data_train,BAGUS,random,video_007,150,100.0,0.0,0.0,0,0.939,4.0,0,0,78,B kp lemah: 138-149
+data_train,BAGUS,random,video_010,150,100.0,0.0,0.0,0,0.962,0.0,0,0,0,
+data_train,BAGUS,random,video_014,150,100.0,0.0,0.0,0,0.841,6.3,0,0,83,"A kp lemah: 21-27, 31-34, 90-92 | B kp lemah: 144-148"
+data_uji,JELEK,random,video_021,150,47.3,0.0,52.7,65,0.756,29.0,0,0,6,"B hilang: 31-95, 136-149 | B kp lemah: 7-30, 96-135"
+data_uji,JELEK,hugging,Hugging AI_6,67,49.3,50.7,0.0,34,0.884,0.0,0,0,0,A hilang: 0-33
+data_uji,JELEK,hugging,Huging AI_4,83,53.0,9.6,37.3,23,0.891,0.0,0,2,0,"A hilang: 24-27, 51-54 | B hilang: 16-23, 28-50"
+data_uji,JELEK,hugging,Hugging AI_17,99,59.6,34.3,6.1,28,0.898,0.0,0,2,0,"A hilang: 33-38, 44-71 | B hilang: 72-77"
+data_uji,JELEK,hugging,Hugging AI_16,161,64.0,27.3,8.7,44,0.909,0.0,0,2,0,A hilang: 96-139 | B hilang: 82-95
+data_uji,JELEK,hugging,Hugging AI_19,104,67.3,32.7,0.0,34,0.876,1.7,0,1,0,A hilang: 40-73
+data_uji,JELEK,hugging,Hugging AI_22,125,68.8,0.0,31.2,39,0.93,0.0,0,1,0,B hilang: 34-72
+data_uji,JELEK,hugging,Hugging AI_15,138,71.0,2.9,26.1,34,0.914,0.0,0,3,0,A hilang: 70-73 | B hilang: 78-111
+data_uji,JELEK,random,video_036,150,92.7,0.0,7.3,11,0.536,61.2,0,0,4,"A kp lemah: 10-149 | B hilang: 3-13 | B kp lemah: 20-28, 31-39, 49-53, 129-134, 144-149"
+data_uji,JELEK,random,video_024,150,99.3,0.7,0.0,1,0.729,43.8,0,2,0,A kp lemah: 119-122 | B kp lemah: 23-149
+data_uji,JELEK,pointting,Pointing_15,40,100.0,0.0,0.0,0,0.74,50.0,0,0,0,B kp lemah: 0-39
+data_uji,JELEK,pointting,Pointing_18,62,100.0,0.0,0.0,0,0.82,47.6,0,0,0,"A kp lemah: 0-55, 57-59"
+data_uji,JELEK,random,video_039,93,100.0,0.0,0.0,0,0.31,90.9,0,0,0,A kp lemah: 0-92 | B kp lemah: 17-92
+data_uji,CEK,hugging,Hugging AI_8,105,70.5,0.0,29.5,28,0.853,0.0,0,1,1,"B hilang: 31-33, 35-62"
+data_uji,CEK,hugging,Hugging AI_10,102,71.6,28.4,0.0,23,0.938,0.0,0,1,0,"A hilang: 51-56, 58-80"
+data_uji,CEK,hugging,Hugging AI_9,97,73.2,0.0,26.8,26,0.844,3.0,0,0,0,A kp lemah: 27-29 | B hilang: 42-67
+data_uji,CEK,hugging,Hugging AI_13,129,75.2,24.8,0.0,23,0.926,2.2,0,2,0,"A hilang: 69-72, 75-97, 101-105 | A kp lemah: 98-100"
+data_uji,CEK,hugging,Hugging AI_23,146,77.4,0.0,22.6,27,0.905,0.0,0,0,0,"B hilang: 76-78, 81-107, 117-119"
+data_uji,CEK,hugging,Hugging AI_18,102,77.5,22.5,0.0,12,0.832,13.8,0,7,0,"A hilang: 47-58, 65-74 | A kp lemah: 62-64 | B kp lemah: 0-5, 44-46, 91-99"
+data_uji,CEK,random,video_037,150,78.0,0.0,22.0,21,0.783,22.1,0,2,0,"A kp lemah: 0-19, 68-74, 141-145 | B hilang: 26-29, 32-34, 40-60, 84-88 | B kp lemah: 2-11, 35-39"
+data_uji,CEK,hugging,Hugging AI_11,155,80.0,20.0,0.0,29,0.942,0.0,0,2,0,A hilang: 101-129
+data_uji,CEK,hugging,Hugging AI_21,150,80.0,20.0,0.0,21,0.884,16.7,0,0,0,"A hilang: 98-106, 111-131 | B kp lemah: 10-54"
+data_uji,CEK,hugging,Hugging AI_14,153,81.7,17.6,0.7,25,0.921,0.0,0,1,0,A hilang: 53-77
+data_uji,CEK,random,video_022,150,83.3,0.0,16.7,12,0.754,26.9,0,0,12,"B hilang: 14-16, 21-25, 43-45, 60-71 | B kp lemah: 0-13, 17-20, 26-37, 40-42, 46-59, 72-97"
+data_uji,CEK,hugging,Hugging AI_20,195,86.2,13.3,0.5,26,0.878,15.2,0,0,0,"A hilang: 133-158 | B kp lemah: 19-25, 32-75"
+data_uji,CEK,random,video_020,150,88.7,0.0,11.3,17,0.839,0.4,0,1,0,B hilang: 62-78
+data_uji,CEK,hugging,Hugging AI_7,109,89.0,11.0,0.0,12,0.888,0.0,0,5,3,A hilang: 72-83
+data_uji,CEK,hugging,Huging AI_5,221,89.1,0.5,10.4,9,0.907,0.0,0,0,0,"B hilang: 175-179, 181-189, 191-193, 195-197, 203-205"
+data_uji,CEK,kick,Kicking New_09,73,100.0,0.0,0.0,0,0.854,17.8,0,0,0,A kp lemah: 50-72
+data_uji,CEK,kick,Kicking New_12,88,100.0,0.0,0.0,0,0.91,2.8,2,4,14,A lompatan: 69 | A kp lemah: 0-4 | B lompatan: 66
+data_uji,CEK,kick,Kicking New_18,148,100.0,0.0,0.0,0,0.843,18.6,0,0,0,A kp lemah: 93-147
+data_uji,CEK,kick,Kicking New_20,64,100.0,0.0,0.0,0,0.763,28.1,0,0,0,"B kp lemah: 14-16, 21-27, 38-63"
+data_uji,CEK,pointting,Pointing_11,55,100.0,0.0,0.0,0,0.855,19.1,0,0,0,"B kp lemah: 0-10, 46-54"
+data_uji,CEK,pointting,Pointing_16,51,100.0,0.0,0.0,0,0.802,20.6,0,0,0,"A kp lemah: 25-32, 44-50"
+data_uji,CEK,pointting,Pointing_2,42,100.0,0.0,0.0,0,0.864,20.2,0,0,0,"B kp lemah: 0-10, 32-37"
+data_uji,CEK,pointting,Pointing_5,51,100.0,0.0,0.0,0,0.85,38.2,0,0,0,B kp lemah: 0-38
+data_uji,CEK,pointting,Pointing_8,47,100.0,0.0,0.0,0,0.864,20.2,0,0,4,"B kp lemah: 0-5, 34-46"
+data_uji,CEK,punching,Punching New_4,60,100.0,0.0,0.0,0,0.854,16.7,0,0,0,"A kp lemah: 0-9, 49-57"
+data_uji,CEK,push,Pushing New_19,69,100.0,0.0,0.0,0,0.822,18.8,0,0,0,"B kp lemah: 39-44, 49-68"
+data_uji,BAGUS,hugging,Hugging AI_12,78,96.2,3.8,0.0,3,0.888,0.0,0,0,0,A hilang: 22-24
+data_uji,BAGUS,pointting,Pointing_1,62,96.8,3.2,3.2,2,0.895,0.0,0,0,0,
+data_uji,BAGUS,random,video_038,150,99.3,0.7,0.0,1,0.907,6.0,0,0,11,A kp lemah: 134-149
+data_uji,BAGUS,hand shake,Handshake New_1,124,100.0,0.0,0.0,0,0.876,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_10,106,100.0,0.0,0.0,0,0.918,2.4,0,0,0,B kp lemah: 0-2
+data_uji,BAGUS,hand shake,Handshake New_11,105,100.0,0.0,0.0,0,0.9,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_12,79,100.0,0.0,0.0,0,0.888,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_13,75,100.0,0.0,0.0,0,0.914,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_14,115,100.0,0.0,0.0,0,0.897,10.9,0,0,0,"B kp lemah: 0-18, 20-25"
+data_uji,BAGUS,hand shake,Handshake New_15,79,100.0,0.0,0.0,0,0.909,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_16,103,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_17,56,100.0,0.0,0.0,0,0.953,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_18,60,100.0,0.0,0.0,0,0.934,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_19,86,100.0,0.0,0.0,0,0.894,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_2,103,100.0,0.0,0.0,0,0.967,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_20,84,100.0,0.0,0.0,0,0.95,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_3,94,100.0,0.0,0.0,0,0.962,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_4,76,100.0,0.0,0.0,0,0.919,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_5,84,100.0,0.0,0.0,0,0.935,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_6,98,100.0,0.0,0.0,0,0.924,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_7,56,100.0,0.0,0.0,0,0.953,0.0,0,0,0,
+data_uji,BAGUS,hand shake,Handshake New_8,93,100.0,0.0,0.0,0,0.878,11.3,0,0,0,A kp lemah: 0-20
+data_uji,BAGUS,hand shake,Handshake New_9,97,100.0,0.0,0.0,0,0.957,1.0,0,0,0,
+data_uji,BAGUS,kick,Kicking New_01,94,100.0,0.0,0.0,0,0.91,0.0,0,0,15,
+data_uji,BAGUS,kick,Kicking New_02,59,100.0,0.0,0.0,0,0.925,0.0,0,0,1,
+data_uji,BAGUS,kick,Kicking New_03,103,100.0,0.0,0.0,0,0.881,0.0,0,0,22,
+data_uji,BAGUS,kick,Kicking New_04,99,100.0,0.0,0.0,0,0.855,7.1,0,0,3,"B kp lemah: 38-40, 65-67, 79-81, 85-87"
+data_uji,BAGUS,kick,Kicking New_05,80,100.0,0.0,0.0,0,0.899,0.0,0,0,0,
+data_uji,BAGUS,kick,Kicking New_06,160,100.0,0.0,0.0,0,0.866,11.6,0,0,1,"B kp lemah: 29-31, 39-48, 113-119, 141-157"
+data_uji,BAGUS,kick,Kicking New_07,124,100.0,0.0,0.0,0,0.876,12.9,0,0,1,"B kp lemah: 0-8, 26-35, 48-56, 110-113"
+data_uji,BAGUS,kick,Kicking New_08,147,100.0,0.0,0.0,0,0.912,5.1,0,2,2,A kp lemah: 2-14
+data_uji,BAGUS,kick,Kicking New_10,119,100.0,0.0,0.0,0,0.916,0.0,0,0,5,
+data_uji,BAGUS,kick,Kicking New_11,109,100.0,0.0,0.0,0,0.883,9.6,0,0,0,"A kp lemah: 8-15, 98-108"
+data_uji,BAGUS,kick,Kicking New_13,170,100.0,0.0,0.0,0,0.889,5.6,0,0,49,A kp lemah: 0-18
+data_uji,BAGUS,kick,Kicking New_14,228,100.0,0.0,0.0,0,0.887,1.3,0,0,31,A kp lemah: 197-201
+data_uji,BAGUS,kick,Kicking New_15,132,100.0,0.0,0.0,0,0.889,0.0,0,0,0,
+data_uji,BAGUS,kick,Kicking New_16,269,100.0,0.0,0.0,0,0.912,0.9,0,0,0,A kp lemah: 70-73
+data_uji,BAGUS,kick,Kicking New_17,228,100.0,0.0,0.0,0,0.898,8.8,0,0,0,"A kp lemah: 60-78, 203-223"
+data_uji,BAGUS,kick,Kicking New_19,132,100.0,0.0,0.0,0,0.868,5.3,0,0,0,"A kp lemah: 0-4, 125-131"
+data_uji,BAGUS,pointting,Pointing AI_13,46,100.0,0.0,0.0,0,0.908,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_10,50,100.0,0.0,0.0,0,0.871,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_12,52,100.0,0.0,0.0,0,0.882,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_13,36,100.0,0.0,0.0,0,0.841,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_14,38,100.0,0.0,0.0,0,0.902,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_17,42,100.0,0.0,0.0,0,0.956,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_19,62,100.0,0.0,0.0,0,0.897,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_3,32,100.0,0.0,0.0,0,0.915,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_4,47,100.0,0.0,0.0,0,0.907,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_6,59,100.0,0.0,0.0,0,0.882,12.7,0,0,0,A kp lemah: 0-12
+data_uji,BAGUS,pointting,Pointing_7,48,100.0,0.0,0.0,0,0.902,0.0,0,0,0,
+data_uji,BAGUS,pointting,Pointing_9,50,100.0,0.0,0.0,0,0.893,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_1,81,100.0,0.0,0.0,0,0.931,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_10,45,100.0,0.0,0.0,0,0.862,10.0,0,0,0,"A kp lemah: 22-25, 40-43"
+data_uji,BAGUS,punching,Punching New_11,50,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_12,55,100.0,0.0,0.0,0,0.938,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_13,51,100.0,0.0,0.0,0,0.92,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_14,55,100.0,0.0,0.0,0,0.951,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_15,49,100.0,0.0,0.0,0,0.921,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_16,61,100.0,0.0,0.0,0,0.955,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_17,66,100.0,0.0,0.0,0,0.954,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_18,60,100.0,0.0,0.0,0,0.92,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_19,48,100.0,0.0,0.0,0,0.963,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_2,67,100.0,0.0,0.0,0,0.882,2.2,0,0,0,
+data_uji,BAGUS,punching,Punching New_20,48,100.0,0.0,0.0,0,0.927,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_3,50,100.0,0.0,0.0,0,0.871,1.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_5,51,100.0,0.0,0.0,0,0.885,11.8,0,0,0,"A kp lemah: 11-14, 33-38"
+data_uji,BAGUS,punching,Punching New_6,50,100.0,0.0,0.0,0,0.93,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_7,74,100.0,0.0,0.0,0,0.931,0.0,0,0,0,
+data_uji,BAGUS,punching,Punching New_8,63,100.0,0.0,0.0,0,0.891,3.2,0,0,0,B kp lemah: 46-49
+data_uji,BAGUS,punching,Punching New_9,61,100.0,0.0,0.0,0,0.873,0.8,0,0,0,
+data_uji,BAGUS,push,Pushing New_1,52,100.0,0.0,0.0,0,0.957,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_10,55,100.0,0.0,0.0,0,0.886,2.7,0,0,0,A kp lemah: 29-31
+data_uji,BAGUS,push,Pushing New_11,44,100.0,0.0,0.0,0,0.849,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_12,83,100.0,0.0,0.0,0,0.852,7.8,0,0,0,A kp lemah: 70-82
+data_uji,BAGUS,push,Pushing New_13,67,100.0,0.0,0.0,0,0.919,9.7,0,0,0,"A kp lemah: 50-55, 62-66"
+data_uji,BAGUS,push,Pushing New_14,69,100.0,0.0,0.0,0,0.938,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_15,69,100.0,0.0,0.0,0,0.91,8.0,0,0,0,A kp lemah: 0-10
+data_uji,BAGUS,push,Pushing New_16,69,100.0,0.0,0.0,0,0.881,6.5,0,0,0,A kp lemah: 0-8
+data_uji,BAGUS,push,Pushing New_17,61,100.0,0.0,0.0,0,0.885,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_18,72,100.0,0.0,0.0,0,0.904,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_2,69,100.0,0.0,0.0,0,0.945,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_20,66,100.0,0.0,0.0,0,0.895,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_3,52,100.0,0.0,0.0,0,0.873,10.6,0,0,0,B kp lemah: 43-51
+data_uji,BAGUS,push,Pushing New_4,52,100.0,0.0,0.0,0,0.91,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_5,54,100.0,0.0,0.0,0,0.938,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_6,60,100.0,0.0,0.0,0,0.879,4.2,0,0,0,B kp lemah: 56-59
+data_uji,BAGUS,push,Pushing New_7,58,100.0,0.0,0.0,0,0.931,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_8,55,100.0,0.0,0.0,0,0.918,0.0,0,0,0,
+data_uji,BAGUS,push,Pushing New_9,54,100.0,0.0,0.0,0,0.926,0.0,0,0,0,
+data_uji,BAGUS,random,video_023,150,100.0,0.0,0.0,0,0.982,0.0,0,0,2,
+data_uji,BAGUS,random,video_025,150,100.0,0.0,0.0,0,0.914,1.7,0,0,38,A kp lemah: 0-2
+data_uji,BAGUS,random,video_026,150,100.0,0.0,0.0,0,0.967,0.0,0,0,0,
+data_uji,BAGUS,random,video_027,150,100.0,0.0,0.0,0,0.971,0.0,0,0,0,
+data_uji,BAGUS,random,video_028,150,100.0,0.0,0.0,0,0.946,0.0,0,0,0,
+data_uji,BAGUS,random,video_029,150,100.0,0.0,0.0,0,0.917,0.0,0,0,0,
+data_uji,BAGUS,random,video_030,150,100.0,0.0,0.0,0,0.94,0.0,0,0,0,
+data_uji,BAGUS,random,video_031,150,100.0,0.0,0.0,0,0.94,0.0,0,0,0,
+data_uji,BAGUS,random,video_032,150,100.0,0.0,0.0,0,0.89,0.0,0,0,0,
+data_uji,BAGUS,random,video_033,150,100.0,0.0,0.0,0,0.901,0.0,0,0,0,
+data_uji,BAGUS,random,video_034,150,100.0,0.0,0.0,0,0.956,0.0,0,0,0,
+data_uji,BAGUS,random,video_035,150,100.0,0.0,0.0,0,0.893,14.7,0,0,15,B kp lemah: 99-142

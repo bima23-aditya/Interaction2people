@@ -14,40 +14,59 @@ Recognized interaction classes:
 | 3 | `pointting` | pointing |
 | 4 | `punching` | punching |
 | 5 | `push` | pushing |
+| 6 | `random` | no interaction (people walking, standing, etc.) |
 
 ---
 
 ## Dataset
 
-Training and testing use a combination of two data sources:
+The data comes from two sources:
 
 1. **UT-Interaction**, obtained from Kaggle
    ([duynm619/utinteraction](https://www.kaggle.com/datasets/duynm619/utinteraction/data)):
    120 video clips (20 sequences × 6 classes), 30 FPS, low resolution (about 400×270 px).
-2. **Our own dataset**: 35 additional clips (720p/1080p, 24–30 FPS).
+2. **Our own dataset**: 211 clips covering every class, including the `random`
+   (no interaction) class (720p/1080p, 24–30 FPS).
 
-| Class | UT-Interaction | Our dataset | Total |
-|---|---|---|---|
-| hand shake | 20 | 2 | 22 |
-| hugging | 20 | 3 | 23 |
-| kick | 20 | 5 | 25 |
-| pointting | 20 | 13 | 33 |
-| punching | 20 | 8 | 28 |
-| push | 20 | 4 | 24 |
-| **Total** | **120** | **35** | **155** |
+The data is split into a **training set** and a separate **test set**. The test set is never
+used during training.
 
-The videos are **not included in this repository** because of their size. Place them in
-`data_interaction/`, with one subfolder per class:
+| Class | Train (`data_train`) | Test (`data_uji`) |
+|---|---|---|
+| hand shake | 24 | 20 |
+| hugging | 25 | 20 |
+| kick | 28 | 20 |
+| pointting | 32 | 20 |
+| punching | 34 | 20 |
+| push | 29 | 20 |
+| random | 19 | 20 |
+| **Total** | **191** | **140** |
+
+The training set contains all 120 UT-Interaction clips plus 71 of our own clips. The test set
+consists only of our own clips (140).
+
+**Our own dataset is included in this repository** under `data_interaction/`.
+**UT-Interaction is not included**: download it from Kaggle and copy the clips, with their
+original file names, into the matching class folders under `data_interaction/data_train/`:
 
 ```
 data_interaction/
-├── hand shake/   14_13_1.avi, Handshake AI_1.mp4, ...
-├── hugging/
-├── kick/
-├── pointting/
-├── punching/
-└── push/
+├── data_train/
+│   ├── hand shake/   Handshake AI_1.mp4, ...   + UT clips 4_1_0.avi, 8_2_0.avi, ...
+│   ├── hugging/                                + UT clips 2_1_1.avi, ...
+│   ├── ...
+│   └── random/       video_001.mp4, ...
+└── data_uji/
+    ├── Handshake/
+    ├── Hugging/
+    ├── Kicking New/
+    ├── ...
+    └── random/
 ```
+
+Class folder names are normalized automatically. For example `Handshake` becomes
+`hand shake`, `Kicking New` becomes `kick` and `Pushing` becomes `push`, so the train and test
+folders may use different names.
 
 File naming:
 - UT-Interaction clips follow the pattern `<id>_<sequence>_<class code>`, e.g. `13_3_2.avi`
@@ -96,9 +115,11 @@ both people, plus a flag for whether each person is present.
   clip is resampled to a sequence of 48 frames.
 - Augmentation: random temporal cropping, horizontal flipping, rotation/scale/translation,
   noise, and simulated occlusion.
-- Evaluation: **10-fold GroupKFold cross-validation**. Clips from the same sequence or source
-  never appear in both the training and the test split, so the accuracy reflects performance
-  on new people and locations.
+- Evaluation, in two parts:
+  - **10-fold GroupKFold cross-validation** on the training set. Clips from the same sequence
+    or source never appear in both the training and the validation split of a fold.
+  - The final model, trained on the whole training set, is evaluated on the **separate test
+    set** (`data_uji`).
 
 ### 5. Real-time testing
 `realtime_lstm.py` reads from a webcam or a video file. YOLO-Pose keypoints are kept in a
@@ -110,20 +131,27 @@ otherwise the screen shows "Tidak yakin" (not sure).
 
 ## Results
 
-10-fold cross-validation on 155 clips (`hasil_lstm_v2/`):
+Final model in `results_lstm_v3/` (7 classes), trained on `data_train` (191 clips).
+
+### Test set (`data_uji`, 140 clips, never seen during training)
 
 | Class | Precision | Recall | F1 |
 |---|---|---|---|
-| hand shake | 0.714 | 0.909 | 0.800 |
-| hugging | 0.909 | 0.870 | 0.889 |
-| kick | 0.629 | 0.880 | 0.733 |
-| pointting | 0.864 | 0.576 | 0.691 |
-| punching | 0.750 | 0.643 | 0.692 |
-| push | 0.917 | 0.917 | 0.917 |
-| **Accuracy** | | | **0.781** |
+| hand shake | 0.762 | 0.800 | 0.780 |
+| hugging | 1.000 | 0.950 | 0.974 |
+| kick | 0.941 | 0.800 | 0.865 |
+| pointting | 0.700 | 0.700 | 0.700 |
+| punching | 0.667 | 0.800 | 0.727 |
+| push | 0.842 | 0.800 | 0.821 |
+| random | 0.700 | 0.700 | 0.700 |
+| **Accuracy** | | | **0.793** |
 
-The full confusion matrix is in `hasil_lstm_v2/confusion_matrix.png`, and the per-video
-predictions are in `hasil_lstm_v2/cv_predictions.csv`.
+### Cross-validation (10-fold on `data_train`)
+
+Overall accuracy **0.780** (per fold 0.782 ± 0.169).
+
+Full reports, confusion matrices and per-video predictions are in `results_lstm_v3/`
+(`test_*` for the test set, `cv_*` for cross-validation).
 
 ---
 
@@ -155,13 +183,13 @@ automatically by Ultralytics the first time they are used.
 
 ```bash
 # default webcam (index 0), using the latest trained model
-python ./realtime_lstm.py --model hasil_lstm_v2/lstm_interaction.pt
+python ./realtime_lstm.py --model results_lstm_v3/lstm_interaction.pt
 
 # same pose model as used for dataset extraction (more accurate, GPU recommended)
-python ./realtime_lstm.py --model hasil_lstm_v2/lstm_interaction.pt --model-pose yolo26m-pose.pt --imgsz 640
+python ./realtime_lstm.py --model results_lstm_v3/lstm_interaction.pt --model-pose yolo26m-pose.pt --imgsz 640
 
 # from a video file, saving the annotated video and a prediction log
-python ./realtime_lstm.py --source "data_interaction/kick/13_3_2.avi" --model hasil_lstm_v2/lstm_interaction.pt --output result.mp4 --log predictions.csv
+python ./realtime_lstm.py --source "data_interaction/data_uji/Kicking New/Kicking New_01.mp4" --model results_lstm_v3/lstm_interaction.pt --output result.mp4 --log predictions.csv
 
 # list available webcams, then use another one
 python ./realtime_lstm.py --list-cameras
@@ -187,14 +215,15 @@ Keys: `q` / `Esc` to quit, `r` to clear the buffer.
 ### 2. Dataset keypoint extraction
 
 ```bash
-python ./extract_keypoints.py                    # all videos in data_interaction/
+python ./extract_keypoints.py                    # all videos in data_interaction/ (train + test)
 python ./extract_keypoints.py --skip-existing    # only videos not extracted yet
 python ./extract_keypoints.py --only hugging     # one class, or one video name
 ```
 
 Output:
-- `keypoints/<class>/<video>_keypoints.csv`: training data.
-- `keypoints_vis/<class>/<video>.mp4`: visualization video for each clip.
+- `keypoints/data_train/<class>/<video>_keypoints.csv` and
+  `keypoints/data_uji/<class>/<video>_keypoints.csv`: training and test data.
+- `keypoints_vis/<split>/<class>/<video>.mp4`: visualization video for each clip.
 - `keypoints_vis/laporan_kualitas.csv`: quality summary (BAGUS = good, CEK = check,
   JELEK = bad), sorted worst first, with the frame ranges that have problems.
 
@@ -205,24 +234,30 @@ How to read the visualization videos:
 - The timeline below the video has one column per frame: green = good, yellow = weak
   keypoints, purple = position jump, red = person missing.
 
-To exclude a clip from training, delete or move its CSV out of `keypoints/`.
+To exclude a clip, delete or move its CSV out of `keypoints/`.
 
 ### 3. Training
 
 ```bash
-python ./train_lstm.py                              # 10-fold cross-validation + final model
-python ./train_lstm.py --out-dir hasil_lstm_v3      # save to a new folder (keeps the old model)
-python ./train_lstm.py --no-cv                      # train the final model only
+python ./train_lstm.py --out-dir results_lstm_v3      # CV on train set + final model + test set evaluation
+python ./train_lstm.py --out-dir results_lstm_v3 --no-cv        # skip cross-validation
+python ./train_lstm.py --out-dir results_lstm_v3 --test-only    # only evaluate a saved model on the test set
 python ./train_lstm.py --device cpu                 # force CPU
 ```
 
-Output in the `--out-dir` folder: `lstm_interaction.pt` (model), `cv_report.txt`,
-`confusion_matrix.png`, `cv_predictions.csv` and `config.json`.
+By default the training set is read from `keypoints/data_train` (`--data`) and the test set
+from `keypoints/data_uji` (`--test`).
+
+Output in the `--out-dir` folder:
+- `lstm_interaction.pt` (model) and `config.json`;
+- `cv_report.txt`, `cv_confusion_matrix.png`, `cv_predictions.csv` (cross-validation on the
+  training set);
+- `test_report.txt`, `test_confusion_matrix.png`, `test_predictions.csv` (test set).
 
 ### 4. Predicting a single clip from its CSV
 
 ```bash
-python ./train_lstm.py --out-dir hasil_lstm_v2 --predict "keypoints/kick/13_3_2_keypoints.csv"
+python ./train_lstm.py --out-dir results_lstm_v3 --predict "keypoints/data_uji/kick/Kicking New_01_keypoints.csv"
 ```
 
 ---
@@ -237,14 +272,23 @@ python ./train_lstm.py --out-dir hasil_lstm_v2 --predict "keypoints/kick/13_3_2_
 | `yolo_pose_detection.py` | YOLO pose detection on a single video (occlusion-handling experiments) |
 | `pose_detection.py` | pose detection with MediaPipe (for comparison) |
 | `compare_pose.py` | compares MediaPipe and YOLO-Pose results |
-| `hasil_lstm/`, `hasil_lstm_v2/` | trained models and reports |
+| `results_lstm_v3/` | latest model (7 classes) with test and cross-validation reports |
+| `hasil_lstm/`, `hasil_lstm_v2/` | older 6-class models (without `random`) |
+| `data_interaction/` | our own dataset (UT-Interaction must be added from Kaggle) |
+| `keypoints_vis/laporan_kualitas.csv` | keypoint quality report for every clip |
 | `requirements.txt` | Python dependencies |
 
 ---
 
 ## Limitations
 
-- **Hugging** is the hardest class for pose detection. When two people hug, their bodies
-  merge and YOLO-Pose often detects only one person.
-- The LSTM has no "no action" class, so even people standing still can be assigned to one of
-  the classes if its probability is ≥ 80%.
+- **Hugging** is the hardest class for pose detection: when two people hug, their bodies
+  merge and YOLO-Pose often detects only one person. The LSTM still classifies it well on the
+  test set (F1 0.974).
+- **Pointing and random** are most often confused with each other (in the test set, 6 random
+  clips were predicted as pointing and 4 pointing clips as random). Both usually involve one
+  person who barely moves.
+- **Punching** is sometimes confused with hand shake and push, which also involve an arm
+  reaching toward the other person.
+- Non-interaction behavior is only covered by the `random` class. Activities that look like
+  none of the 7 classes can still be assigned to one of them if its probability is ≥ 80%.

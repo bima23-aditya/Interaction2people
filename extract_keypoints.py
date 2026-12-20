@@ -11,8 +11,9 @@ Pemakaian:
     python extract_keypoints.py --skip-existing                  # lanjutkan yang belum selesai
 
 Output:
-    keypoints/<kelas>/<video>_keypoints.csv   -> input train_lstm.py (format sama persis)
-    keypoints_vis/<kelas>/<video>.mp4         -> video visualisasi per klip
+    keypoints/<split>/<kelas>/<video>_keypoints.csv   -> input train_lstm.py (format sama persis)
+    keypoints_vis/<split>/<kelas>/<video>.mp4         -> video visualisasi per klip
+    (<split> = data_train / data_uji; nama folder kelas dinormalisasi, mis. 'Kicking New' -> 'kick')
     keypoints_vis/laporan_kualitas.csv        -> ringkasan kualitas, urut dari yang paling jelek
 
 Cara membaca video visualisasi:
@@ -162,7 +163,8 @@ def segments(mask):
     return list(zip(starts.tolist(), ends.tolist()))
 
 
-SINGLE_PERSON_CLASSES = {"pointting"}  # di dataset, klip pointing umumnya hanya berisi 1 orang
+# klip yang wajar hanya berisi 1 orang: pointing (di dataset), random (bukan interaksi)
+SINGLE_PERSON_CLASSES = {"pointting", "random"}
 
 
 def summarize(name, cls, dets, kpts, slot_tid, status, args):
@@ -285,7 +287,7 @@ def render(frames, dets, kpts, boxes, slot_tid, status, info, out_path, fps, arg
 
         # info atas
         flags = [f"{SLOT_NAMES[s]} {STATUS_TEXT[int(status[f, s])]}" for s in range(2) if status[f, s] != OK]
-        head = f"{info['kelas']} | {info['video']} | frame {f}/{len(frames) - 1} | {info['status']}"
+        head = f"{info['split']} | {info['kelas']} | {info['video']} | frame {f}/{len(frames) - 1} | {info['status']}"
         cv2.rectangle(img, (0, 0), (W, 24 if not flags else 46), (0, 0, 0), -1)
         cv2.putText(img, head, (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
         if flags:
@@ -334,7 +336,8 @@ def main():
     dev_name = torch.cuda.get_device_name(0) if args.device != "cpu" else "CPU"
     print(f"Device: {dev_name} | model {args.model} @ {args.imgsz}")
 
-    videos = sorted(p for p in glob.glob(os.path.join(args.data, "*", "*"))
+    # data_interaction/<split>/<kelas>/video (mis. data_train, data_uji) atau data_interaction/<kelas>/video
+    videos = sorted(p for p in glob.glob(os.path.join(args.data, "**", "*"), recursive=True)
                     if p.lower().endswith((".avi", ".mp4", ".mov", ".mkv")))
     if args.only:
         videos = [p for p in videos if args.only.lower() in p.lower()]
@@ -349,14 +352,20 @@ def main():
     report = {}
     if os.path.exists(report_path):
         with open(report_path, newline="", encoding="utf-8-sig") as f:
-            report = {(r["kelas"], r["video"]): r for r in csv.DictReader(f)}
+            report = {(r["split"], r["kelas"], r["video"]): r for r in csv.DictReader(f) if "split" in r}
 
     t_all = time.time()
     for i, path in enumerate(videos, 1):
-        cls = os.path.basename(os.path.dirname(path))
+        folder = os.path.dirname(path)
+        cls = tl.canonical_class(os.path.basename(folder))  # 'Kicking New' -> 'kick'
+        split = os.path.relpath(os.path.dirname(folder), args.data)
+        split = "" if split == "." else split
         name = os.path.splitext(os.path.basename(path))[0]
-        csv_path = os.path.join(args.out, cls, f"{name}_keypoints.csv")
-        vis_path = os.path.join(args.vis, cls, f"{name}.mp4")
+        if cls is None:
+            print(f"[{i}/{len(videos)}] DILEWATI {path}: folder '{os.path.basename(folder)}' bukan kelas yang dikenal")
+            continue
+        csv_path = os.path.join(args.out, split, cls, f"{name}_keypoints.csv")
+        vis_path = os.path.join(args.vis, split, cls, f"{name}.mp4")
         if args.skip_existing and os.path.exists(csv_path) and (args.no_vis or os.path.exists(vis_path)):
             continue
         os.makedirs(os.path.dirname(csv_path), exist_ok=True)
@@ -365,21 +374,23 @@ def main():
         t0 = time.time()
         frames, dets, fps = extract_video(model, path, args)
         if not frames:
-            print(f"[{i}/{len(videos)}] {cls}/{name}: video kosong, dilewati")
+            print(f"[{i}/{len(videos)}] {split}/{cls}/{name}: video kosong, dilewati")
             continue
         save_csv(dets, csv_path, fps)
         kpts, boxes, slot_tid, status = analyse(dets, len(frames), args)
-        info = summarize(name, cls, dets, kpts, slot_tid, status, args)
-        report[(cls, name)] = info
+        info = {"split": split, **summarize(name, cls, dets, kpts, slot_tid, status, args)}
+        report[(split, cls, name)] = info
         if not args.no_vis:
             render(frames, dets, kpts, boxes, slot_tid, status, info, vis_path, fps, args)
-        print(f"[{i}/{len(videos)}] {info['status']:5s} {cls}/{name}  {len(frames)} frame, "
+        print(f"[{i}/{len(videos)}] {info['status']:5s} {split}/{cls}/{name}  {len(frames)} frame, "
               f"2 orang {info['pct_2_orang']}%, lompatan {info['lompatan']}, "
               f"conf {info['conf_tubuh_rata2']}  ({time.time() - t0:.1f}s)"
               + (f"\n           {info['masalah']}" if info["masalah"] else ""))
 
     order = {"JELEK": 0, "CEK": 1, "BAGUS": 2}
-    rows = sorted(report.values(), key=lambda r: (order.get(r["status"], 3), float(r["pct_2_orang"])))
+    rows = sorted(report.values(), key=lambda r: (r["split"], order.get(r["status"], 3), float(r["pct_2_orang"])))
+    if not rows:
+        raise SystemExit("Tidak ada video yang diproses.")
     with open(report_path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -387,8 +398,8 @@ def main():
     counts = {k: sum(r["status"] == k for r in rows) for k in order}
     print(f"\nSelesai dalam {time.time() - t_all:.0f} detik. "
           f"BAGUS {counts['BAGUS']} | CEK {counts['CEK']} | JELEK {counts['JELEK']}")
-    print(f"CSV keypoint      : {args.out}/<kelas>/")
-    print(f"Video visualisasi : {args.vis}/<kelas>/")
+    print(f"CSV keypoint      : {args.out}/<split>/<kelas>/")
+    print(f"Video visualisasi : {args.vis}/<split>/<kelas>/")
     print(f"Laporan kualitas  : {report_path}")
 
 
