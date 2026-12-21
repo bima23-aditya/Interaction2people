@@ -486,47 +486,116 @@ sequenceDiagram
 
 ## Library
 
-### Library Python
+Library dibagi menjadi dua kelompok: library untuk **training model** (offline, dijalankan
+sekali pada dataset) dan library untuk **deteksi otomatis di website** (Base Station, berjalan
+terus-menerus pada kamera langsung). Beberapa library dipakai di kedua kelompok, tetapi untuk
+pekerjaan yang berbeda.
 
-| Library | Dipakai di | Fungsinya di proyek ini |
+```mermaid
+flowchart TB
+    subgraph TR["🧪 TRAINING — offline"]
+        direction LR
+        t1["🦴 Ultralytics<br/>ekstraksi keypoint"]
+        t2["📄 pandas<br/>baca CSV"]
+        t3["🧮 NumPy · SciPy<br/>pra-proses"]
+        t4["🔥 PyTorch<br/>latih BiLSTM"]
+        t5["📏 scikit-learn<br/>GroupKFold · metrik"]
+        t6["📈 matplotlib<br/>confusion matrix"]
+        t1 --> t2 --> t3 --> t4 --> t5 --> t6
+    end
+    M[("💾 lstm_interaction.pt")]
+    subgraph WEB["🌐 WEBSITE — deteksi otomatis"]
+        direction LR
+        w1["📷 OpenCV<br/>baca kamera"]
+        w2["🦴 Ultralytics<br/>pose + pelacakan"]
+        w3["🧮 NumPy · SciPy<br/>pra-proses yang sama"]
+        w4["🔥 PyTorch<br/>inferensi LSTM"]
+        w5["🌐 Flask<br/>dashboard · API · stream"]
+        w6["📗 openpyxl · 🎬 imageio-ffmpeg<br/>Excel · klip video"]
+        w1 --> w2 --> w3 --> w4 --> w5
+        w4 --> w6
+    end
+    TR ==> M ==> WEB
+    classDef tr fill:#E3F2FD,stroke:#1E88E5,color:#0D2A4A
+    classDef web fill:#E8F5E9,stroke:#43A047,color:#123D17
+    classDef m fill:#F3E5F5,stroke:#8E24AA,color:#3A0F45
+    class t1,t2,t3,t4,t5,t6 tr
+    class w1,w2,w3,w4,w5,w6 web
+    class M m
+    style TR fill:#F6FAFF,stroke:#90CAF9,color:#0D2A4A
+    style WEB fill:#F7FCF7,stroke:#A5D6A7,color:#123D17
+```
+
+### 📋 Ringkasan
+
+| Library | 🧪 Training | 🌐 Deteksi di website |
+|---|:---:|:---:|
+| PyTorch | ✅ training | ✅ inferensi |
+| Ultralytics (YOLO26-Pose) | ✅ | ✅ |
+| OpenCV | ✅ | ✅ |
+| NumPy | ✅ | ✅ |
+| SciPy | ✅ | ✅ |
+| pandas | ✅ | ➖ |
+| scikit-learn | ✅ | ➖ |
+| matplotlib | ✅ | ➖ |
+| MediaPipe | ⚪ hanya pembanding | – |
+| Flask | – | ✅ |
+| openpyxl | – | ✅ |
+| imageio-ffmpeg | – | ✅ |
+
+✅ dipakai · ➖ harus terpasang (di-import oleh `train_lstm.py`) tetapi tidak dipakai saat
+deteksi · ⚪ opsional · – tidak dipakai
+
+`realtime_lstm.py` (deteksi di jendela desktop) memakai library yang sama dengan website,
+kecuali Flask, openpyxl, dan imageio-ffmpeg.
+
+### 🧪 1. Library untuk training
+
+Dipakai oleh `extract_keypoints.py` dan `train_lstm.py`. Instalasi: `requirements.txt`.
+
+| Library | File | Fungsinya saat training |
 |---|---|---|
-| **PyTorch** (`torch`, `torch.nn`) | `train_lstm.py`, `realtime_lstm.py`, `basestation/engine.py` | mendefinisikan `LSTMClassifier` (LayerNorm, Linear, LSTM, attention); training dengan AdamW, OneCycleLR, dan CrossEntropyLoss; menyimpan dan memuat model (`torch.save` / `torch.load`); berjalan di CPU, CUDA, atau Apple MPS |
-| **torchvision** | (dependensi) | dibutuhkan oleh Ultralytics; tidak di-import langsung |
-| **Ultralytics** | `extract_keypoints.py`, `realtime_lstm.py`, `yolo_pose_detection.py`, `basestation/engine.py` | memuat YOLO26-Pose (`YOLO("yolo26m-pose.pt")`), mendeteksi orang beserta 17 keypoint-nya, melacaknya dengan ByteTrack (`model.track(..., tracker="bytetrack.yaml")`), dan mengunduh bobot model otomatis |
-| **lap** | (dependensi) | pemecah linear assignment cepat yang dibutuhkan ByteTrack di Ultralytics |
-| **OpenCV** (`opencv-python`, `cv2`) | semua skrip | membaca webcam, kamera IP, dan file video (`VideoCapture`); menggambar kerangka, box, dan panel; menulis video (`VideoWriter`); menampilkan jendela (`imshow`); meng-encode JPEG untuk stream MJPEG dan thumbnail kamera (`imencode`) |
-| **NumPy** | semua skrip | array keypoint, interpolasi, normalisasi, perhitungan kecepatan dan fitur |
-| **pandas** | `train_lstm.py`, `compare_pose.py` | membaca file CSV keypoint |
-| **SciPy** | `train_lstm.py`, `yolo_pose_detection.py` | `linear_sum_assignment` (algoritma Hungarian) untuk mencocokkan orang ke slot A/B antar frame, dan mencocokkan deteksi ke track di tracker buatan sendiri |
-| **scikit-learn** | `train_lstm.py` | `GroupKFold` untuk cross-validation; `classification_report` dan `confusion_matrix` untuk evaluasi |
-| **matplotlib** | `train_lstm.py` | membuat gambar confusion matrix (PNG, backend `Agg`, tanpa jendela) |
-| **MediaPipe** | `pose_detection.py` | MediaPipe Pose Landmarker, hanya untuk pembanding YOLO-Pose |
-| **Flask** | `basestation/app.py` | web server: menyajikan dashboard, REST API, stream MJPEG, dan unduhan file |
-| **openpyxl** | `basestation/recorder.py` | menulis file Excel RAW dan PERUBAHAN beserta formatnya (lebar kolom, header tebal, baris bahaya berwarna) |
-| **imageio-ffmpeg** | `basestation/recorder.py` | menyediakan `ffmpeg` bawaan untuk mengubah klip kejadian ke H.264 (`libx264`) agar bisa diputar di browser |
+| **Ultralytics** | `extract_keypoints.py` | menjalankan YOLO26-Pose (`yolo26m-pose.pt`, imgsz 640) + ByteTrack pada setiap video dataset untuk mendapatkan 17 keypoint setiap orang |
+| **OpenCV** | `extract_keypoints.py` | membaca video dataset frame demi frame; menggambar dan menulis video visualisasi (`VideoWriter`) |
+| **pandas** | `train_lstm.py` | membaca file CSV keypoint menjadi tabel |
+| **NumPy** | `train_lstm.py` | interpolasi, normalisasi, resample ke 30 FPS, perhitungan kecepatan dan 172 fitur, augmentasi |
+| **SciPy** | `train_lstm.py` | `linear_sum_assignment` (algoritma Hungarian) mencocokkan 2 orang ke slot A/B antar frame |
+| **PyTorch** | `train_lstm.py` | mendefinisikan `LSTMClassifier`; melatihnya dengan AdamW, OneCycleLR, CrossEntropyLoss, dan gradient clipping di CPU, CUDA, atau MPS; menyimpan model dengan `torch.save` |
+| **scikit-learn** | `train_lstm.py` | `GroupKFold` untuk cross-validation 10-fold; `classification_report` dan `confusion_matrix` untuk laporan |
+| **matplotlib** | `train_lstm.py` | membuat `cv_confusion_matrix.png` dan `test_confusion_matrix.png` (backend `Agg`, tanpa jendela) |
+| **MediaPipe** *(opsional)* | `pose_detection.py`, `compare_pose.py` | MediaPipe Pose, hanya untuk dibandingkan dengan YOLO-Pose saat memilih model pose |
+| **lap**, **torchvision** | (dependensi) | dibutuhkan Ultralytics (pemecah assignment untuk ByteTrack, operasi gambar) |
 
-### Library standar Python (kegunaan utama)
+Library standar: `argparse` (opsi), `glob` / `os` (mencari file), `csv` (CSV keypoint dan
+laporan kualitas), `pickle` (cache `preprocessed*.pkl`), `json` (`config.json` model), `re`
+(membaca nama file).
 
-| Modul | Kegunaan |
-|---|---|
-| `argparse` | opsi command-line di setiap skrip |
-| `threading` | satu thread per kamera, lock untuk model bersama, penyimpanan Excel di latar belakang |
-| `collections.deque` | jendela geser keypoint, ring buffer video 5 detik sebelum kejadian, log kejadian |
-| `pickle` | cache data latih yang sudah dipra-proses (`preprocessed*.pkl`) |
-| `json` | `config.json`, `info_sesi.json`, konfigurasi model |
-| `csv` | CSV keypoint, laporan kualitas, log prediksi, cadangan rekaman |
-| `subprocess` | menjalankan ffmpeg; membuka folder rekaman |
-| `signal` | menangkap Ctrl+C agar semua file tersimpan sebelum keluar |
-| `webbrowser` | membuka dashboard otomatis |
-| `base64` | menyisipkan thumbnail kamera di hasil pencarian kamera |
-| `pathlib`, `os`, `glob`, `shutil` | pengelolaan file dan folder |
+### 🌐 2. Library untuk deteksi otomatis di website
 
-### Front end (`basestation/static/`)
+Dipakai oleh `basestation/` (yang juga meng-import `realtime_lstm.py` dan `train_lstm.py`).
+Instalasi: `requirements.txt` + `basestation/requirements_basestation.txt`.
 
-**HTML, CSS, dan JavaScript** murni, tanpa framework dan tanpa CDN:
-- `fetch()` memanggil REST API dan meminta `/api/status` secara berkala;
-- `<img src="/video/<id>">` menampilkan stream MJPEG;
-- **WebAudio API** membuat suara peringatan (tanpa file audio).
+| Library | File | Fungsinya di website |
+|---|---|---|
+| **OpenCV** | `engine.py`, `recorder.py` | membuka kamera USB, kamera IP RTSP, dan file video (`VideoCapture`); menggambar kerangka dan panel; meng-encode setiap frame ke JPEG untuk stream langsung dan thumbnail kamera (`imencode`); menulis klip bahaya (`VideoWriter`) |
+| **Ultralytics** | `engine.py` | satu model YOLO26-Pose + tracker ByteTrack **per kamera** (`model.track(..., persist=True)`), default `yolo26n-pose.pt` agar cepat |
+| **NumPy** | `engine.py`, `train_lstm.py` | buffer keypoint jendela 3,5 detik dan fiturnya |
+| **SciPy** | `train_lstm.py` | pencocokan slot yang sama seperti saat training, sehingga prediksi identik |
+| **PyTorch** | `engine.py` | memuat model terlatih sekali (`torch.load`) dan hanya menjalankan **inferensi** (`torch.no_grad`, softmax), dipakai bersama semua kamera dengan lock |
+| **Flask** | `app.py` | web server: halaman dashboard, REST API (`/api/...`), stream langsung MJPEG (`/video/<id>`), memutar dan mengunduh rekaman |
+| **openpyxl** | `recorder.py` | menulis file Excel RAW dan PERUBAHAN beserta formatnya (lebar kolom, header berwarna, baris bahaya disorot) |
+| **imageio-ffmpeg** | `recorder.py` | menyediakan `ffmpeg` bawaan untuk mengubah klip bahaya ke H.264 agar bisa diputar di browser |
+
+Library standar: `threading` (satu thread per kamera, lock, penyimpanan di latar belakang),
+`collections.deque` (jendela keypoint 3,5 detik, ring buffer video 5 detik, log kejadian),
+`subprocess` (menjalankan ffmpeg, membuka folder rekaman), `signal` (Ctrl+C menyimpan semuanya
+sebelum keluar), `webbrowser` (membuka dashboard), `base64` (thumbnail kamera), `json`
+(`config.json`, `info_sesi.json`), `csv` (cadangan tiap detik), `pathlib` / `shutil` (folder
+rekaman).
+
+Front end (`basestation/static/`): **HTML, CSS, dan JavaScript** murni, tanpa framework dan
+tanpa CDN. `fetch()` memanggil API dan meminta `/api/status` secara berkala,
+`<img src="/video/<id>">` menampilkan stream, dan **WebAudio API** membuat suara peringatan.
 
 ---
 
